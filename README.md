@@ -7,7 +7,7 @@
 
 通过 `edem-local`，支持 MCP 的客户端可以检查已保存的 EDEM 工程、预览几何运动、修改工程副本，或分析已有仿真帧。适合希望用自然语言检查离散元模型、复核颗粒数据或扩展 Python 工具的开发者。
 
-[功能状态与待办](docs/STATUS.md) · [安装与使用](docs/升级使用说明_2.5.md) · [教学示例](examples/scene_pack/README.md) · [参与开发](CONTRIBUTING.md) · [查看 Issues](https://github.com/origami3333zz/EDEM-MCP/issues)
+[功能状态与待办](docs/STATUS.md) · [English quick start](docs/QUICKSTART.en.md) · [安装与使用](docs/升级使用说明_2.5.md) · [教学示例](examples/scene_pack/README.md) · [参与开发](CONTRIBUTING.md) · [查看 Issues](https://github.com/origami3333zz/EDEM-MCP/issues)
 
 ## 可以用它做什么
 
