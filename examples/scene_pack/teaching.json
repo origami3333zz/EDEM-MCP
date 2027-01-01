@@ -1,0 +1,7 @@
+{
+  "source":"物性和接触系数沿用 edem_mcp/make.py 的 Hopper 教学参数，两个组分仅按名称区分。4 mm 半径、几何、转速、重力方向和工厂参数为演示设计。未标定，不用于实机。",
+  "wall":{"poisson":0.25,"density_kg_m3":7800.0,"shear_pa":700000000000.0},
+  "bulk":{"poisson":0.25,"density_kg_m3":2500.0,"shear_pa":10000000.0},
+  "bulk_pair":{"restitution":0.15,"static":0.5,"rolling":0.3},
+  "wall_pair":{"restitution":0.15,"static":0.5,"rolling":0.2}
+}

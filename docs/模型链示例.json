@@ -1,0 +1,277 @@
+{
+  "eepa": {
+    "SurfaceSurface": [
+      {
+        "name": "Edinburgh Elasto-Plastic Adhesion",
+        "pairs": {
+          "Sand~Sand": [
+            -0.0001,
+            1.0,
+            0.5,
+            1.0,
+            1.0,
+            0.6666666666666666
+          ],
+          "Sand~Clay": [
+            -0.00011000000000000002,
+            1.0,
+            0.5,
+            1.0,
+            1.0,
+            0.6666666666666666
+          ],
+          "Clay~Clay": [
+            -0.00012,
+            1.0,
+            0.5,
+            1.0,
+            1.0,
+            0.6666666666666666
+          ]
+        }
+      },
+      {
+        "name": "Type C Rolling Friction",
+        "rolling": {
+          "stiffness": 3.0,
+          "damping_ratio": 0.3,
+          "tangent_only": true,
+          "undamped_only": true
+        }
+      }
+    ],
+    "SurfaceGeometry": [
+      {
+        "name": "Hertz-Mindlin (no slip)"
+      },
+      {
+        "name": "Standard Rolling Friction"
+      },
+      {
+        "name": "Archard Wear",
+        "pairs": {
+          "Sand~Steel": [
+            1e-10
+          ],
+          "Clay~Steel": [
+            1.1000000000000001e-10
+          ]
+        }
+      }
+    ]
+  },
+  "cohesion": {
+    "SurfaceSurface": [
+      {
+        "name": "Hertz-Mindlin (no slip)"
+      },
+      {
+        "name": "Standard Rolling Friction"
+      },
+      {
+        "name": "Linear Cohesion V2",
+        "pairs": {
+          "Sand~Sand": [
+            1000.0
+          ],
+          "Sand~Clay": [
+            1100.0
+          ],
+          "Clay~Clay": [
+            1200.0
+          ]
+        }
+      }
+    ],
+    "SurfaceGeometry": [
+      {
+        "name": "Hertz-Mindlin (no slip)"
+      },
+      {
+        "name": "Standard Rolling Friction"
+      },
+      {
+        "name": "Oka Wear",
+        "pairs": {
+          "Sand~Steel": [
+            0.01,
+            1.0,
+            1.0
+          ],
+          "Clay~Steel": [
+            0.011000000000000001,
+            1.0,
+            1.0
+          ]
+        }
+      }
+    ],
+    "ExternalForces": [
+      {
+        "name": "Schiller and Naumann Drag",
+        "flow": {
+          "density_kg_m3": 1.2,
+          "viscosity_pa_s": 1.8e-05,
+          "scale": 1.0,
+          "velocity_m_s": [
+            0.1,
+            0,
+            0
+          ]
+        }
+      }
+    ]
+  },
+  "bond2": {
+    "SurfaceSurface": [
+      {
+        "name": "Hertz-Mindlin (no slip)"
+      },
+      {
+        "name": "Standard Rolling Friction"
+      },
+      {
+        "name": "Bonding V2",
+        "pairs": {
+          "Sand~Sand": [
+            100000000.0,
+            0.0,
+            100000000.0,
+            0.0,
+            200000.0,
+            200000.0,
+            0.5
+          ],
+          "Sand~Clay": [
+            110000000.00000001,
+            0.0,
+            100000000.0,
+            0.0,
+            200000.0,
+            200000.0,
+            0.5
+          ],
+          "Clay~Clay": [
+            120000000.0,
+            0.0,
+            100000000.0,
+            0.0,
+            200000.0,
+            200000.0,
+            0.5
+          ]
+        },
+        "torque_feedback": false
+      }
+    ]
+  },
+  "heat": {
+    "SurfaceSurface": [
+      {
+        "name": "Hertz-Mindlin (no slip)"
+      },
+      {
+        "name": "Standard Rolling Friction"
+      },
+      {
+        "name": "Heat Conduction",
+        "conductivity_W_mK": {
+          "Pair": 1.0,
+          "Ball": 2.0
+        }
+      }
+    ],
+    "ExternalForces": [
+      {
+        "name": "Temperature Update",
+        "heat_capacity_J_kgK": {
+          "Pair": 900.0,
+          "Ball": 1000.0
+        }
+      }
+    ]
+  },
+  "elastic": {
+    "SurfaceSurface": [
+      {
+        "name": "Hysteretic Spring",
+        "pairs": {
+          "Sand~Sand": [
+            0.5,
+            0.85
+          ],
+          "Sand~Clay": [
+            0.55,
+            0.85
+          ],
+          "Clay~Clay": [
+            0.6,
+            0.85
+          ]
+        },
+        "yield_pa": {
+          "Pair": 2600000.0,
+          "Ball": 2600000.0
+        }
+      },
+      {
+        "name": "RVD Rolling Friction"
+      }
+    ],
+    "ExternalForces": [
+      {
+        "name": "Electrostatics",
+        "screen_m": 0.005
+      }
+    ]
+  },
+  "spring": {
+    "SurfaceSurface": [
+      {
+        "name": "Linear Spring",
+        "pairs": {
+          "Sand~Sand": [
+            0.5
+          ],
+          "Sand~Clay": [
+            0.55
+          ],
+          "Clay~Clay": [
+            0.6
+          ]
+        }
+      },
+      {
+        "name": "No Rolling Friction Model"
+      }
+    ],
+    "ExternalForces": [
+      {
+        "name": "Morsi and Alexander Drag",
+        "flow": {
+          "density_kg_m3": 1.2,
+          "viscosity_pa_s": 1.8e-05,
+          "scale": 1.0,
+          "velocity_m_s": [
+            0.1,
+            0,
+            0
+          ]
+        }
+      }
+    ]
+  },
+  "spin": {
+    "SurfaceSurface": [
+      {
+        "name": "Hertz-Mindlin (no slip)"
+      },
+      {
+        "name": "Standard Rolling Friction"
+      },
+      {
+        "name": "Spinning Friction"
+      }
+    ]
+  }
+}

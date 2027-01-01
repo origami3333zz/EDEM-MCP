@@ -1,0 +1,7935 @@
+{
+ "edem_doctor": {
+  "properties": {},
+  "title": "edem_doctorArguments",
+  "type": "object"
+ },
+ "edem_list_examples": {
+  "properties": {
+   "query": {
+    "default": "",
+    "title": "Query",
+    "type": "string"
+   },
+   "offset": {
+    "default": 0,
+    "title": "Offset",
+    "type": "integer"
+   },
+   "limit": {
+    "default": 50,
+    "title": "Limit",
+    "type": "integer"
+   }
+  },
+  "title": "edem_list_examplesArguments",
+  "type": "object"
+ },
+ "edem_inspect_deck": {
+  "properties": {
+   "path": {
+    "title": "Path",
+    "type": "string"
+   },
+   "offset": {
+    "default": 0,
+    "title": "Offset",
+    "type": "integer"
+   },
+   "limit": {
+    "default": 50,
+    "title": "Limit",
+    "type": "integer"
+   }
+  },
+  "required": [
+   "path"
+  ],
+  "title": "edem_inspect_deckArguments",
+  "type": "object"
+ },
+ "edem_search_help": {
+  "properties": {
+   "query": {
+    "title": "Query",
+    "type": "string"
+   },
+   "offset": {
+    "default": 0,
+    "title": "Offset",
+    "type": "integer"
+   },
+   "limit": {
+    "default": 6,
+    "title": "Limit",
+    "type": "integer"
+   }
+  },
+  "required": [
+   "query"
+  ],
+  "title": "edem_search_helpArguments",
+  "type": "object"
+ },
+ "edem_clone_deck": {
+  "properties": {
+   "path": {
+    "title": "Path",
+    "type": "string"
+   }
+  },
+  "required": [
+   "path"
+  ],
+  "title": "edem_clone_deckArguments",
+  "type": "object"
+ },
+ "edem_plan_patch": {
+  "properties": {
+   "path": {
+    "title": "Path",
+    "type": "string"
+   },
+   "values": {
+    "additionalProperties": true,
+    "title": "Values",
+    "type": "object"
+   }
+  },
+  "required": [
+   "path",
+   "values"
+  ],
+  "title": "edem_plan_patchArguments",
+  "type": "object"
+ },
+ "edem_apply_patch": {
+  "properties": {
+   "plan_id": {
+    "title": "Plan Id",
+    "type": "string"
+   }
+  },
+  "required": [
+   "plan_id"
+  ],
+  "title": "edem_apply_patchArguments",
+  "type": "object"
+ },
+ "edem_list_jobs": {
+  "properties": {
+   "offset": {
+    "default": 0,
+    "title": "Offset",
+    "type": "integer"
+   },
+   "limit": {
+    "default": 15,
+    "title": "Limit",
+    "type": "integer"
+   }
+  },
+  "title": "edem_list_jobsArguments",
+  "type": "object"
+ },
+ "edem_plan_run": {
+  "properties": {
+   "path": {
+    "title": "Path",
+    "type": "string"
+   },
+   "total_time_s": {
+    "title": "Total Time S",
+    "type": "number"
+   },
+   "write_interval_s": {
+    "title": "Write Interval S",
+    "type": "number"
+   },
+   "timeout_s": {
+    "default": 45,
+    "title": "Timeout S",
+    "type": "integer"
+   },
+   "mode": {
+    "default": "initial",
+    "title": "Mode",
+    "type": "string"
+   }
+  },
+  "required": [
+   "path",
+   "total_time_s",
+   "write_interval_s"
+  ],
+  "title": "edem_plan_runArguments",
+  "type": "object"
+ },
+ "edem_start_run": {
+  "properties": {
+   "plan_id": {
+    "title": "Plan Id",
+    "type": "string"
+   },
+   "authorization_id": {
+    "default": "",
+    "title": "Authorization Id",
+    "type": "string"
+   }
+  },
+  "required": [
+   "plan_id"
+  ],
+  "title": "edem_start_runArguments",
+  "type": "object"
+ },
+ "edem_job_status": {
+  "properties": {
+   "job_id": {
+    "title": "Job Id",
+    "type": "string"
+   }
+  },
+  "required": [
+   "job_id"
+  ],
+  "title": "edem_job_statusArguments",
+  "type": "object"
+ },
+ "edem_job_log": {
+  "properties": {
+   "job_id": {
+    "title": "Job Id",
+    "type": "string"
+   },
+   "chars": {
+    "default": 4000,
+    "title": "Chars",
+    "type": "integer"
+   }
+  },
+  "required": [
+   "job_id"
+  ],
+  "title": "edem_job_logArguments",
+  "type": "object"
+ },
+ "edem_cancel_job": {
+  "properties": {
+   "job_id": {
+    "title": "Job Id",
+    "type": "string"
+   }
+  },
+  "required": [
+   "job_id"
+  ],
+  "title": "edem_cancel_jobArguments",
+  "type": "object"
+ },
+ "edem_result_summary": {
+  "properties": {
+   "path": {
+    "title": "Path",
+    "type": "string"
+   },
+   "geometry": {
+    "anyOf": [
+     {
+      "type": "string"
+     },
+     {
+      "type": "null"
+     }
+    ],
+    "default": null,
+    "title": "Geometry"
+   },
+   "particle": {
+    "anyOf": [
+     {
+      "type": "string"
+     },
+     {
+      "type": "null"
+     }
+    ],
+    "default": null,
+    "title": "Particle"
+   },
+   "start_s": {
+    "default": 0,
+    "title": "Start S",
+    "type": "number"
+   },
+   "end_s": {
+    "anyOf": [
+     {
+      "type": "number"
+     },
+     {
+      "type": "null"
+     }
+    ],
+    "default": null,
+    "title": "End S"
+   },
+   "stride": {
+    "default": 1,
+    "title": "Stride",
+    "type": "integer"
+   },
+   "allow_initial": {
+    "default": false,
+    "title": "Allow Initial",
+    "type": "boolean"
+   }
+  },
+  "required": [
+   "path"
+  ],
+  "title": "edem_result_summaryArguments",
+  "type": "object"
+ },
+ "edem_export_csv": {
+  "properties": {
+   "path": {
+    "title": "Path",
+    "type": "string"
+   },
+   "geometry": {
+    "anyOf": [
+     {
+      "type": "string"
+     },
+     {
+      "type": "null"
+     }
+    ],
+    "default": null,
+    "title": "Geometry"
+   },
+   "particle": {
+    "anyOf": [
+     {
+      "type": "string"
+     },
+     {
+      "type": "null"
+     }
+    ],
+    "default": null,
+    "title": "Particle"
+   },
+   "start_s": {
+    "default": 0,
+    "title": "Start S",
+    "type": "number"
+   },
+   "end_s": {
+    "anyOf": [
+     {
+      "type": "number"
+     },
+     {
+      "type": "null"
+     }
+    ],
+    "default": null,
+    "title": "End S"
+   },
+   "stride": {
+    "default": 1,
+    "title": "Stride",
+    "type": "integer"
+   },
+   "allow_initial": {
+    "default": false,
+    "title": "Allow Initial",
+    "type": "boolean"
+   }
+  },
+  "required": [
+   "path"
+  ],
+  "title": "edem_export_csvArguments",
+  "type": "object"
+ },
+ "edem_plan_sweep": {
+  "properties": {
+   "path": {
+    "title": "Path",
+    "type": "string"
+   },
+   "pair": {
+    "title": "Pair",
+    "type": "string"
+   },
+   "values": {
+    "items": {
+     "type": "number"
+    },
+    "title": "Values",
+    "type": "array"
+   },
+   "total_time_s": {
+    "title": "Total Time S",
+    "type": "number"
+   },
+   "write_interval_s": {
+    "title": "Write Interval S",
+    "type": "number"
+   },
+   "geometry": {
+    "anyOf": [
+     {
+      "type": "string"
+     },
+     {
+      "type": "null"
+     }
+    ],
+    "default": null,
+    "title": "Geometry"
+   }
+  },
+  "required": [
+   "path",
+   "pair",
+   "values",
+   "total_time_s",
+   "write_interval_s"
+  ],
+  "title": "edem_plan_sweepArguments",
+  "type": "object"
+ },
+ "edem_run_sweep": {
+  "properties": {
+   "plan_id": {
+    "title": "Plan Id",
+    "type": "string"
+   },
+   "action": {
+    "default": "prepare",
+    "title": "Action",
+    "type": "string"
+   },
+   "authorization_id": {
+    "default": "",
+    "title": "Authorization Id",
+    "type": "string"
+   }
+  },
+  "required": [
+   "plan_id"
+  ],
+  "title": "edem_run_sweepArguments",
+  "type": "object"
+ },
+ "edem_publish_copy": {
+  "properties": {
+   "path": {
+    "title": "Path",
+    "type": "string"
+   }
+  },
+  "required": [
+   "path"
+  ],
+  "title": "edem_publish_copyArguments",
+  "type": "object"
+ },
+ "edem_audit": {
+  "properties": {
+   "path": {
+    "title": "Path",
+    "type": "string"
+   },
+   "query": {
+    "default": "",
+    "title": "Query",
+    "type": "string"
+   },
+   "offset": {
+    "default": 0,
+    "title": "Offset",
+    "type": "integer"
+   },
+   "limit": {
+    "default": 50,
+    "title": "Limit",
+    "type": "integer"
+   }
+  },
+  "required": [
+   "path"
+  ],
+  "title": "edem_auditArguments",
+  "type": "object"
+ },
+ "edem_plan_setup": {
+  "$defs": {
+   "Assignment": {
+    "additionalProperties": false,
+    "properties": {
+     "ids": {
+      "items": {
+       "type": "integer"
+      },
+      "maxItems": 500,
+      "minItems": 1,
+      "title": "Ids",
+      "type": "array"
+     },
+     "material": {
+      "pattern": "^[A-Za-z][A-Za-z0-9_]{0,47}$",
+      "title": "Material",
+      "type": "string"
+     }
+    },
+    "required": [
+     "ids",
+     "material"
+    ],
+    "title": "Assignment",
+    "type": "object"
+   },
+   "Contact": {
+    "additionalProperties": false,
+    "properties": {
+     "a": {
+      "pattern": "^[A-Za-z][A-Za-z0-9_]{0,47}$",
+      "title": "A",
+      "type": "string"
+     },
+     "b": {
+      "pattern": "^[A-Za-z][A-Za-z0-9_]{0,47}$",
+      "title": "B",
+      "type": "string"
+     },
+     "restitution": {
+      "maximum": 1,
+      "minimum": 0,
+      "title": "Restitution",
+      "type": "number"
+     },
+     "static": {
+      "minimum": 0,
+      "title": "Static",
+      "type": "number"
+     },
+     "rolling": {
+      "minimum": 0,
+      "title": "Rolling",
+      "type": "number"
+     }
+    },
+    "required": [
+     "a",
+     "b",
+     "restitution",
+     "static",
+     "rolling"
+    ],
+    "title": "Contact",
+    "type": "object"
+   },
+   "Feed": {
+    "additionalProperties": false,
+    "properties": {
+     "name": {
+      "pattern": "^[A-Za-z][A-Za-z0-9_]{0,47}$",
+      "title": "Name",
+      "type": "string"
+     },
+     "existing": {
+      "default": false,
+      "title": "Existing",
+      "type": "boolean"
+     },
+     "material": {
+      "anyOf": [
+       {
+        "pattern": "^[A-Za-z][A-Za-z0-9_]{0,47}$",
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Material"
+     },
+     "center_m": {
+      "anyOf": [
+       {
+        "items": {
+         "type": "number"
+        },
+        "maxItems": 3,
+        "minItems": 3,
+        "type": "array"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Center M"
+     },
+     "half_u_m": {
+      "anyOf": [
+       {
+        "items": {
+         "type": "number"
+        },
+        "maxItems": 3,
+        "minItems": 3,
+        "type": "array"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Half U M"
+     },
+     "half_v_m": {
+      "anyOf": [
+       {
+        "items": {
+         "type": "number"
+        },
+        "maxItems": 3,
+        "minItems": 3,
+        "type": "array"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Half V M"
+     },
+     "velocity_m_s": {
+      "items": {
+       "type": "number"
+      },
+      "maxItems": 3,
+      "minItems": 3,
+      "title": "Velocity M S",
+      "type": "array"
+     },
+     "count": {
+      "exclusiveMinimum": 0,
+      "maximum": 2147483647,
+      "title": "Count",
+      "type": "integer"
+     },
+     "rate_s": {
+      "exclusiveMinimum": 0,
+      "title": "Rate S",
+      "type": "number"
+     },
+     "start_s": {
+      "default": 1e-12,
+      "minimum": 0,
+      "title": "Start S",
+      "type": "number"
+     }
+    },
+    "required": [
+     "name",
+     "velocity_m_s",
+     "count",
+     "rate_s"
+    ],
+    "title": "Feed",
+    "type": "object"
+   },
+   "Material": {
+    "additionalProperties": false,
+    "properties": {
+     "name": {
+      "pattern": "^[A-Za-z][A-Za-z0-9_]{0,47}$",
+      "title": "Name",
+      "type": "string"
+     },
+     "bulk": {
+      "title": "Bulk",
+      "type": "boolean"
+     },
+     "poisson": {
+      "exclusiveMaximum": 0.5,
+      "minimum": 0,
+      "title": "Poisson",
+      "type": "number"
+     },
+     "density_kg_m3": {
+      "exclusiveMinimum": 0,
+      "title": "Density Kg M3",
+      "type": "number"
+     },
+     "shear_pa": {
+      "exclusiveMinimum": 0,
+      "title": "Shear Pa",
+      "type": "number"
+     },
+     "work_function": {
+      "default": 0,
+      "minimum": 0,
+      "title": "Work Function",
+      "type": "number"
+     }
+    },
+    "required": [
+     "name",
+     "bulk",
+     "poisson",
+     "density_kg_m3",
+     "shear_pa"
+    ],
+    "title": "Material",
+    "type": "object"
+   },
+   "Rotation": {
+    "additionalProperties": false,
+    "properties": {
+     "ids": {
+      "items": {
+       "type": "integer"
+      },
+      "maxItems": 500,
+      "minItems": 1,
+      "title": "Ids",
+      "type": "array"
+     },
+     "existing": {
+      "default": "",
+      "title": "Existing",
+      "type": "string"
+     },
+     "start_m": {
+      "items": {
+       "type": "number"
+      },
+      "maxItems": 3,
+      "minItems": 3,
+      "title": "Start M",
+      "type": "array"
+     },
+     "end_m": {
+      "items": {
+       "type": "number"
+      },
+      "maxItems": 3,
+      "minItems": 3,
+      "title": "End M",
+      "type": "array"
+     },
+     "rpm": {
+      "title": "Rpm",
+      "type": "number"
+     },
+     "start_s": {
+      "default": 0,
+      "minimum": 0,
+      "title": "Start S",
+      "type": "number"
+     },
+     "end_s": {
+      "exclusiveMinimum": 0,
+      "title": "End S",
+      "type": "number"
+     }
+    },
+    "required": [
+     "ids",
+     "start_m",
+     "end_m",
+     "rpm",
+     "end_s"
+    ],
+    "title": "Rotation",
+    "type": "object"
+   },
+   "Setup": {
+    "additionalProperties": false,
+    "properties": {
+     "materials": {
+      "default": [],
+      "items": {
+       "$ref": "#/$defs/Material"
+      },
+      "title": "Materials",
+      "type": "array"
+     },
+     "contacts": {
+      "default": [],
+      "items": {
+       "$ref": "#/$defs/Contact"
+      },
+      "title": "Contacts",
+      "type": "array"
+     },
+     "assignments": {
+      "default": [],
+      "items": {
+       "$ref": "#/$defs/Assignment"
+      },
+      "title": "Assignments",
+      "type": "array"
+     },
+     "spheres": {
+      "default": [],
+      "items": {
+       "$ref": "#/$defs/Sphere"
+      },
+      "title": "Spheres",
+      "type": "array"
+     },
+     "feeds": {
+      "default": [],
+      "items": {
+       "$ref": "#/$defs/Feed"
+      },
+      "title": "Feeds",
+      "type": "array"
+     },
+     "rotations": {
+      "default": [],
+      "items": {
+       "$ref": "#/$defs/Rotation"
+      },
+      "title": "Rotations",
+      "type": "array"
+     },
+     "domain_m": {
+      "anyOf": [
+       {
+        "items": {
+         "items": {
+          "type": "number"
+         },
+         "maxItems": 3,
+         "minItems": 3,
+         "type": "array"
+        },
+        "maxItems": 2,
+        "minItems": 2,
+        "type": "array"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Domain M"
+     },
+     "gravity": {
+      "anyOf": [
+       {
+        "items": {
+         "type": "number"
+        },
+        "maxItems": 3,
+        "minItems": 3,
+        "type": "array"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Gravity"
+     }
+    },
+    "title": "Setup",
+    "type": "object"
+   },
+   "Sphere": {
+    "additionalProperties": false,
+    "properties": {
+     "name": {
+      "pattern": "^[A-Za-z][A-Za-z0-9_]{0,47}$",
+      "title": "Name",
+      "type": "string"
+     },
+     "material": {
+      "pattern": "^[A-Za-z][A-Za-z0-9_]{0,47}$",
+      "title": "Material",
+      "type": "string"
+     },
+     "radius_m": {
+      "exclusiveMinimum": 0,
+      "title": "Radius M",
+      "type": "number"
+     }
+    },
+    "required": [
+     "name",
+     "material",
+     "radius_m"
+    ],
+    "title": "Sphere",
+    "type": "object"
+   }
+  },
+  "properties": {
+   "path": {
+    "title": "Path",
+    "type": "string"
+   },
+   "spec": {
+    "$ref": "#/$defs/Setup"
+   }
+  },
+  "required": [
+   "path",
+   "spec"
+  ],
+  "title": "edem_plan_setupArguments",
+  "type": "object"
+ },
+ "edem_apply_setup": {
+  "properties": {
+   "plan_id": {
+    "title": "Plan Id",
+    "type": "string"
+   }
+  },
+  "required": [
+   "plan_id"
+  ],
+  "title": "edem_apply_setupArguments",
+  "type": "object"
+ },
+ "preflight": {
+  "properties": {},
+  "title": "preflightArguments",
+  "type": "object"
+ },
+ "build": {
+  "properties": {
+   "case": {
+    "enum": [
+     "Mixer",
+     "Stir",
+     "Ramp",
+     "Hopper",
+     "Soft",
+     "Twin"
+    ],
+    "title": "Case",
+    "type": "string"
+   },
+   "fill_folder": {
+    "default": "",
+    "title": "Fill Folder",
+    "type": "string"
+   }
+  },
+  "required": [
+   "case"
+  ],
+  "title": "buildArguments",
+  "type": "object"
+ },
+ "solve": {
+  "properties": {
+   "folder": {
+    "title": "Folder",
+    "type": "string"
+   },
+   "seconds": {
+    "title": "Seconds",
+    "type": "number"
+   },
+   "interval": {
+    "title": "Interval",
+    "type": "number"
+   },
+   "gpu": {
+    "default": false,
+    "title": "Gpu",
+    "type": "boolean"
+   },
+   "authorization_id": {
+    "default": "",
+    "title": "Authorization Id",
+    "type": "string"
+   }
+  },
+  "required": [
+   "folder",
+   "seconds",
+   "interval"
+  ],
+  "title": "solveArguments",
+  "type": "object"
+ },
+ "publish": {
+  "properties": {
+   "folder": {
+    "title": "Folder",
+    "type": "string"
+   },
+   "code": {
+    "enum": [
+     "01_Fill",
+     "02_Stir",
+     "03_Slope",
+     "04_Hard",
+     "05_Soft",
+     "06_CUDA",
+     "07_Twin"
+    ],
+    "title": "Code",
+    "type": "string"
+   }
+  },
+  "required": [
+   "folder",
+   "code"
+  ],
+  "title": "publishArguments",
+  "type": "object"
+ },
+ "measure": {
+  "properties": {
+   "code": {
+    "enum": [
+     "01_Fill",
+     "02_Stir",
+     "03_Slope",
+     "04_Hard",
+     "05_Soft",
+     "06_CUDA",
+     "07_Twin"
+    ],
+    "title": "Code",
+    "type": "string"
+   },
+   "folder": {
+    "default": "",
+    "title": "Folder",
+    "type": "string"
+   }
+  },
+  "required": [
+   "code"
+  ],
+  "title": "measureArguments",
+  "type": "object"
+ },
+ "charts": {
+  "properties": {
+   "twin": {
+    "default": false,
+    "title": "Twin",
+    "type": "boolean"
+   },
+   "overrides": {
+    "anyOf": [
+     {
+      "additionalProperties": {
+       "type": "string"
+      },
+      "type": "object"
+     },
+     {
+      "type": "null"
+     }
+    ],
+    "default": null,
+    "title": "Overrides"
+   }
+  },
+  "title": "chartsArguments",
+  "type": "object"
+ },
+ "fluid_mesh": {
+  "properties": {},
+  "title": "fluid_meshArguments",
+  "type": "object"
+ },
+ "edem_desktop": {
+  "properties": {
+   "action": {
+    "default": "list",
+    "enum": [
+     "list",
+     "open",
+     "close_copy",
+     "messages",
+     "status",
+     "focus",
+     "creator",
+     "analyst",
+     "simulator",
+     "first",
+     "previous",
+     "next",
+     "last",
+     "play",
+     "pause",
+     "reverse",
+     "view",
+     "display",
+     "seek",
+     "geometry_opacity"
+    ],
+    "title": "Action",
+    "type": "string"
+   },
+   "hwnd": {
+    "default": 0,
+    "title": "Hwnd",
+    "type": "integer"
+   },
+   "path": {
+    "default": "",
+    "title": "Path",
+    "type": "string"
+   },
+   "time_s": {
+    "default": 0.0,
+    "title": "Time S",
+    "type": "number"
+   },
+   "view": {
+    "default": "Default",
+    "enum": [
+     "Default",
+     "+X",
+     "+Y",
+     "+Z",
+     "-X",
+     "-Y",
+     "-Z"
+    ],
+    "title": "View",
+    "type": "string"
+   },
+   "expected_pid": {
+    "default": 0,
+    "title": "Expected Pid",
+    "type": "integer"
+   },
+   "display": {
+    "default": "Filled",
+    "enum": [
+     "Filled",
+     "Mesh",
+     "Points"
+    ],
+    "title": "Display",
+    "type": "string"
+   },
+   "geometry": {
+    "default": "",
+    "title": "Geometry",
+    "type": "string"
+   },
+   "opacity": {
+    "default": 1.0,
+    "title": "Opacity",
+    "type": "number"
+   }
+  },
+  "title": "edem_desktopArguments",
+  "type": "object"
+ },
+ "edem_set_geometry_opacity": {
+  "properties": {
+   "path": {
+    "title": "Path",
+    "type": "string"
+   },
+   "geometry": {
+    "title": "Geometry",
+    "type": "string"
+   },
+   "opacity": {
+    "title": "Opacity",
+    "type": "number"
+   },
+   "geometry_id": {
+    "anyOf": [
+     {
+      "type": "integer"
+     },
+     {
+      "type": "null"
+     }
+    ],
+    "default": null,
+    "title": "Geometry Id"
+   }
+  },
+  "required": [
+   "path",
+   "geometry",
+   "opacity"
+  ],
+  "title": "edem_set_geometry_opacityArguments",
+  "type": "object"
+ },
+ "edem_tree": {
+  "properties": {
+   "hwnd": {
+    "title": "Hwnd",
+    "type": "integer"
+   },
+   "expected_pid": {
+    "title": "Expected Pid",
+    "type": "integer"
+   },
+   "path": {
+    "title": "Path",
+    "type": "string"
+   },
+   "operation": {
+    "default": "list",
+    "enum": [
+     "list",
+     "toggle",
+     "focus"
+    ],
+    "title": "Operation",
+    "type": "string"
+   },
+   "query": {
+    "default": "",
+    "title": "Query",
+    "type": "string"
+   },
+   "offset": {
+    "default": 0,
+    "title": "Offset",
+    "type": "integer"
+   },
+   "limit": {
+    "default": 60,
+    "title": "Limit",
+    "type": "integer"
+   }
+  },
+  "required": [
+   "hwnd",
+   "expected_pid",
+   "path"
+  ],
+  "title": "edem_treeArguments",
+  "type": "object"
+ },
+ "edem_track_particles": {
+  "properties": {
+   "path": {
+    "title": "Path",
+    "type": "string"
+   },
+   "ids": {
+    "anyOf": [
+     {
+      "items": {
+       "type": "integer"
+      },
+      "type": "array"
+     },
+     {
+      "type": "null"
+     }
+    ],
+    "default": null,
+    "title": "Ids"
+   },
+   "particle": {
+    "default": "",
+    "title": "Particle",
+    "type": "string"
+   },
+   "start_s": {
+    "default": 0.0,
+    "title": "Start S",
+    "type": "number"
+   },
+   "end_s": {
+    "anyOf": [
+     {
+      "type": "number"
+     },
+     {
+      "type": "null"
+     }
+    ],
+    "default": null,
+    "title": "End S"
+   }
+  },
+  "required": [
+   "path"
+  ],
+  "title": "edem_track_particlesArguments",
+  "type": "object"
+ },
+ "edem_region_stats": {
+  "properties": {
+   "path": {
+    "title": "Path",
+    "type": "string"
+   },
+   "box_m": {
+    "items": {
+     "items": {
+      "type": "number"
+     },
+     "maxItems": 3,
+     "minItems": 3,
+     "type": "array"
+    },
+    "maxItems": 2,
+    "minItems": 2,
+    "title": "Box M",
+    "type": "array"
+   },
+   "particle": {
+    "default": "",
+    "title": "Particle",
+    "type": "string"
+   },
+   "start_s": {
+    "default": 0.0,
+    "title": "Start S",
+    "type": "number"
+   },
+   "end_s": {
+    "anyOf": [
+     {
+      "type": "number"
+     },
+     {
+      "type": "null"
+     }
+    ],
+    "default": null,
+    "title": "End S"
+   }
+  },
+  "required": [
+   "path",
+   "box_m"
+  ],
+  "title": "edem_region_statsArguments",
+  "type": "object"
+ },
+ "edem_check_axis": {
+  "properties": {
+   "path": {
+    "title": "Path",
+    "type": "string"
+   },
+   "geometry_id": {
+    "title": "Geometry Id",
+    "type": "integer"
+   },
+   "start_s": {
+    "default": 0.0,
+    "title": "Start S",
+    "type": "number"
+   },
+   "end_s": {
+    "anyOf": [
+     {
+      "type": "number"
+     },
+     {
+      "type": "null"
+     }
+    ],
+    "default": null,
+    "title": "End S"
+   }
+  },
+  "required": [
+   "path",
+   "geometry_id"
+  ],
+  "title": "edem_check_axisArguments",
+  "type": "object"
+ },
+ "edem_plan_import": {
+  "properties": {
+   "path": {
+    "title": "Path",
+    "type": "string"
+   },
+   "stl_unit": {
+    "anyOf": [
+     {
+      "enum": [
+       "mm",
+       "m",
+       "cm",
+       "inch"
+      ],
+      "type": "string"
+     },
+     {
+      "type": "null"
+     }
+    ],
+    "default": null,
+    "title": "Stl Unit"
+   },
+   "size_m": {
+    "default": 0.0,
+    "title": "Size M",
+    "type": "number"
+   },
+   "tolerance_m": {
+    "default": 1e-08,
+    "title": "Tolerance M",
+    "type": "number"
+   },
+   "heal_cad": {
+    "default": false,
+    "title": "Heal Cad",
+    "type": "boolean"
+   },
+   "allow_open": {
+    "default": false,
+    "title": "Allow Open",
+    "type": "boolean"
+   },
+   "reference_path": {
+    "default": "",
+    "title": "Reference Path",
+    "type": "string"
+   },
+   "match_tolerance_m": {
+    "default": 0.002,
+    "title": "Match Tolerance M",
+    "type": "number"
+   },
+   "template_path": {
+    "default": "",
+    "title": "Template Path",
+    "type": "string"
+   }
+  },
+  "required": [
+   "path"
+  ],
+  "title": "edem_plan_importArguments",
+  "type": "object"
+ },
+ "edem_apply_import": {
+  "properties": {
+   "plan_id": {
+    "title": "Plan Id",
+    "type": "string"
+   }
+  },
+  "required": [
+   "plan_id"
+  ],
+  "title": "edem_apply_importArguments",
+  "type": "object"
+ },
+ "edem_creator_fields": {
+  "properties": {
+   "hwnd": {
+    "title": "Hwnd",
+    "type": "integer"
+   },
+   "expected_pid": {
+    "title": "Expected Pid",
+    "type": "integer"
+   },
+   "path": {
+    "title": "Path",
+    "type": "string"
+   },
+   "field": {
+    "default": "",
+    "title": "Field",
+    "type": "string"
+   },
+   "value": {
+    "default": "",
+    "title": "Value",
+    "type": "string"
+   },
+   "previous": {
+    "default": "",
+    "title": "Previous",
+    "type": "string"
+   }
+  },
+  "required": [
+   "hwnd",
+   "expected_pid",
+   "path"
+  ],
+  "title": "edem_creator_fieldsArguments",
+  "type": "object"
+ },
+ "edem_creator_commit": {
+  "properties": {
+   "hwnd": {
+    "title": "Hwnd",
+    "type": "integer"
+   },
+   "expected_pid": {
+    "title": "Expected Pid",
+    "type": "integer"
+   },
+   "path": {
+    "title": "Path",
+    "type": "string"
+   },
+   "expected": {
+    "additionalProperties": {
+     "type": "number"
+    },
+    "title": "Expected",
+    "type": "object"
+   }
+  },
+  "required": [
+   "hwnd",
+   "expected_pid",
+   "path",
+   "expected"
+  ],
+  "title": "edem_creator_commitArguments",
+  "type": "object"
+ },
+ "edem_check_timestep": {
+  "properties": {
+   "path": {
+    "title": "Path",
+    "type": "string"
+   },
+   "step_s": {
+    "anyOf": [
+     {
+      "type": "number"
+     },
+     {
+      "type": "null"
+     }
+    ],
+    "default": null,
+    "title": "Step S"
+   },
+   "fraction": {
+    "default": 0.2,
+    "title": "Fraction",
+    "type": "number"
+   }
+  },
+  "required": [
+   "path"
+  ],
+  "title": "edem_check_timestepArguments",
+  "type": "object"
+ },
+ "edem_plan_physics": {
+  "properties": {
+   "path": {
+    "title": "Path",
+    "type": "string"
+   },
+   "model": {
+    "enum": [
+     "Hertz-Mindlin (no slip)",
+     "Linear Spring",
+     "Hertz-Mindlin with JKR"
+    ],
+    "title": "Model",
+    "type": "string"
+   },
+   "scope": {
+    "default": "both",
+    "enum": [
+     "both",
+     "particle",
+     "wall"
+    ],
+    "title": "Scope",
+    "type": "string"
+   },
+   "pair_values": {
+    "anyOf": [
+     {
+      "additionalProperties": {
+       "type": "number"
+      },
+      "type": "object"
+     },
+     {
+      "type": "null"
+     }
+    ],
+    "default": null,
+    "title": "Pair Values"
+   }
+  },
+  "required": [
+   "path",
+   "model"
+  ],
+  "title": "edem_plan_physicsArguments",
+  "type": "object"
+ },
+ "edem_apply_physics": {
+  "properties": {
+   "plan_id": {
+    "title": "Plan Id",
+    "type": "string"
+   }
+  },
+  "required": [
+   "plan_id"
+  ],
+  "title": "edem_apply_physicsArguments",
+  "type": "object"
+ },
+ "edem_plan_compute": {
+  "properties": {
+   "path": {
+    "title": "Path",
+    "type": "string"
+   },
+   "total_time_s": {
+    "title": "Total Time S",
+    "type": "number"
+   },
+   "write_interval_s": {
+    "title": "Write Interval S",
+    "type": "number"
+   },
+   "step_s": {
+    "anyOf": [
+     {
+      "type": "number"
+     },
+     {
+      "type": "null"
+     }
+    ],
+    "default": null,
+    "title": "Step S"
+   },
+   "engine": {
+    "default": "CUDA",
+    "enum": [
+     "CPU",
+     "CUDA"
+    ],
+    "title": "Engine",
+    "type": "string"
+   },
+   "device": {
+    "default": 0,
+    "title": "Device",
+    "type": "integer"
+   },
+   "threads": {
+    "default": 4,
+    "title": "Threads",
+    "type": "integer"
+   },
+   "checkpoint_every": {
+    "default": 10,
+    "title": "Checkpoint Every",
+    "type": "integer"
+   },
+   "timeout_s": {
+    "default": 3600,
+    "title": "Timeout S",
+    "type": "integer"
+   },
+   "max_mib": {
+    "default": 2048,
+    "title": "Max Mib",
+    "type": "integer"
+   },
+   "allow_unverified_step": {
+    "default": false,
+    "title": "Allow Unverified Step",
+    "type": "boolean"
+   },
+   "mode": {
+    "default": "initial",
+    "enum": [
+     "initial",
+     "continue"
+    ],
+    "title": "Mode",
+    "type": "string"
+   }
+  },
+  "required": [
+   "path",
+   "total_time_s",
+   "write_interval_s"
+  ],
+  "title": "edem_plan_computeArguments",
+  "type": "object"
+ },
+ "edem_compute": {
+  "properties": {
+   "action": {
+    "enum": [
+     "devices",
+     "progress",
+     "pause",
+     "start",
+     "plan_resume"
+    ],
+    "title": "Action",
+    "type": "string"
+   },
+   "identifier": {
+    "default": "",
+    "title": "Identifier",
+    "type": "string"
+   },
+   "confirm_solve": {
+    "default": false,
+    "title": "Confirm Solve",
+    "type": "boolean"
+   },
+   "authorization_id": {
+    "default": "",
+    "title": "Authorization Id",
+    "type": "string"
+   }
+  },
+  "required": [
+   "action"
+  ],
+  "title": "edem_computeArguments",
+  "type": "object"
+ },
+ "edem_visual_report": {
+  "properties": {
+   "path": {
+    "title": "Path",
+    "type": "string"
+   },
+   "plane": {
+    "default": "XY",
+    "enum": [
+     "XY",
+     "XZ",
+     "YZ"
+    ],
+    "title": "Plane",
+    "type": "string"
+   },
+   "field": {
+    "default": "solid_fraction",
+    "enum": [
+     "solid_fraction",
+     "speed"
+    ],
+    "title": "Field",
+    "type": "string"
+   },
+   "box_m": {
+    "anyOf": [
+     {
+      "items": {
+       "items": {
+        "type": "number"
+       },
+       "maxItems": 3,
+       "minItems": 3,
+       "type": "array"
+      },
+      "maxItems": 2,
+      "minItems": 2,
+      "type": "array"
+     },
+     {
+      "type": "null"
+     }
+    ],
+    "default": null,
+    "title": "Box M"
+   },
+   "particle": {
+    "default": "",
+    "title": "Particle",
+    "type": "string"
+   },
+   "ids": {
+    "anyOf": [
+     {
+      "items": {
+       "type": "integer"
+      },
+      "type": "array"
+     },
+     {
+      "type": "null"
+     }
+    ],
+    "default": null,
+    "title": "Ids"
+   },
+   "start_s": {
+    "default": 0.0,
+    "title": "Start S",
+    "type": "number"
+   },
+   "end_s": {
+    "anyOf": [
+     {
+      "type": "number"
+     },
+     {
+      "type": "null"
+     }
+    ],
+    "default": null,
+    "title": "End S"
+   },
+   "stride": {
+    "default": 1,
+    "title": "Stride",
+    "type": "integer"
+   },
+   "bins": {
+    "default": 54,
+    "title": "Bins",
+    "type": "integer"
+   },
+   "fps": {
+    "default": 12,
+    "title": "Fps",
+    "type": "integer"
+   },
+   "trail": {
+    "default": 16,
+    "title": "Trail",
+    "type": "integer"
+   },
+   "title": {
+    "default": "颗粒运动与空间分布",
+    "title": "Title",
+    "type": "string"
+   },
+   "video": {
+    "default": true,
+    "title": "Video",
+    "type": "boolean"
+   },
+   "grid_cap": {
+    "anyOf": [
+     {
+      "type": "number"
+     },
+     {
+      "type": "null"
+     }
+    ],
+    "default": null,
+    "title": "Grid Cap"
+   },
+   "speed_cap_m_s": {
+    "anyOf": [
+     {
+      "type": "number"
+     },
+     {
+      "type": "null"
+     }
+    ],
+    "default": null,
+    "title": "Speed Cap M S"
+   }
+  },
+  "required": [
+   "path"
+  ],
+  "title": "edem_visual_reportArguments",
+  "type": "object"
+ },
+ "edem_plan_calibration": {
+  "$defs": {
+   "Axis": {
+    "additionalProperties": false,
+    "properties": {
+     "field": {
+      "enum": [
+       "density",
+       "shear_pa",
+       "poisson",
+       "static_friction",
+       "rolling_friction",
+       "restitution"
+      ],
+      "title": "Field",
+      "type": "string"
+     },
+     "target": {
+      "minLength": 1,
+      "title": "Target",
+      "type": "string"
+     },
+     "low": {
+      "title": "Low",
+      "type": "number"
+     },
+     "high": {
+      "title": "High",
+      "type": "number"
+     },
+     "scale": {
+      "default": "linear",
+      "enum": [
+       "linear",
+       "log"
+      ],
+      "title": "Scale",
+      "type": "string"
+     }
+    },
+    "required": [
+     "field",
+     "target",
+     "low",
+     "high"
+    ],
+    "title": "Axis",
+    "type": "object"
+   },
+   "Batch": {
+    "additionalProperties": false,
+    "properties": {
+     "total_time_s": {
+      "exclusiveMinimum": 0,
+      "title": "Total Time S",
+      "type": "number"
+     },
+     "write_interval_s": {
+      "exclusiveMinimum": 0,
+      "title": "Write Interval S",
+      "type": "number"
+     },
+     "step_s": {
+      "exclusiveMinimum": 0,
+      "title": "Step S",
+      "type": "number"
+     },
+     "engine": {
+      "default": "CUDA",
+      "enum": [
+       "CPU",
+       "CUDA"
+      ],
+      "title": "Engine",
+      "type": "string"
+     },
+     "device": {
+      "default": 0,
+      "title": "Device",
+      "type": "integer"
+     },
+     "threads": {
+      "default": 4,
+      "title": "Threads",
+      "type": "integer"
+     },
+     "checkpoint_every": {
+      "default": 20,
+      "title": "Checkpoint Every",
+      "type": "integer"
+     },
+     "timeout_s": {
+      "default": 3600,
+      "title": "Timeout S",
+      "type": "integer"
+     },
+     "max_mib": {
+      "default": 2048,
+      "title": "Max Mib",
+      "type": "integer"
+     }
+    },
+    "required": [
+     "total_time_s",
+     "write_interval_s",
+     "step_s"
+    ],
+    "title": "Batch",
+    "type": "object"
+   },
+   "Target": {
+    "additionalProperties": false,
+    "properties": {
+     "metric": {
+      "enum": [
+       "count",
+       "mass_kg",
+       "volume_m3",
+       "solid_fraction",
+       "mean_speed_m_s",
+       "max_speed_m_s",
+       "mean_x_m",
+       "mean_y_m",
+       "mean_z_m",
+       "mean_vx_m_s",
+       "mean_vy_m_s",
+       "mean_vz_m_s"
+      ],
+      "title": "Metric",
+      "type": "string"
+     },
+     "time_s": {
+      "exclusiveMinimum": 0,
+      "title": "Time S",
+      "type": "number"
+     },
+     "observed": {
+      "title": "Observed",
+      "type": "number"
+     },
+     "tolerance": {
+      "exclusiveMinimum": 0,
+      "title": "Tolerance",
+      "type": "number"
+     },
+     "weight": {
+      "default": 1,
+      "exclusiveMinimum": 0,
+      "title": "Weight",
+      "type": "number"
+     },
+     "time_tolerance_s": {
+      "default": 0.0005,
+      "minimum": 0,
+      "title": "Time Tolerance S",
+      "type": "number"
+     }
+    },
+    "required": [
+     "metric",
+     "time_s",
+     "observed",
+     "tolerance"
+    ],
+    "title": "Target",
+    "type": "object"
+   }
+  },
+  "properties": {
+   "path": {
+    "title": "Path",
+    "type": "string"
+   },
+   "axes": {
+    "items": {
+     "$ref": "#/$defs/Axis"
+    },
+    "title": "Axes",
+    "type": "array"
+   },
+   "targets": {
+    "items": {
+     "$ref": "#/$defs/Target"
+    },
+    "title": "Targets",
+    "type": "array"
+   },
+   "target_source": {
+    "title": "Target Source",
+    "type": "string"
+   },
+   "method": {
+    "default": "lhs",
+    "enum": [
+     "grid",
+     "lhs"
+    ],
+    "title": "Method",
+    "type": "string"
+   },
+   "samples": {
+    "default": 8,
+    "title": "Samples",
+    "type": "integer"
+   },
+   "levels": {
+    "default": 3,
+    "title": "Levels",
+    "type": "integer"
+   },
+   "seed": {
+    "default": 2024,
+    "title": "Seed",
+    "type": "integer"
+   },
+   "particle": {
+    "default": "",
+    "title": "Particle",
+    "type": "string"
+   },
+   "box_m": {
+    "anyOf": [
+     {
+      "items": {
+       "items": {
+        "type": "number"
+       },
+       "maxItems": 3,
+       "minItems": 3,
+       "type": "array"
+      },
+      "maxItems": 2,
+      "minItems": 2,
+      "type": "array"
+     },
+     {
+      "type": "null"
+     }
+    ],
+    "default": null,
+    "title": "Box M"
+   },
+   "batch": {
+    "anyOf": [
+     {
+      "$ref": "#/$defs/Batch"
+     },
+     {
+      "type": "null"
+     }
+    ],
+    "default": null
+   }
+  },
+  "required": [
+   "path",
+   "axes",
+   "targets",
+   "target_source"
+  ],
+  "title": "edem_plan_calibrationArguments",
+  "type": "object"
+ },
+ "edem_calibration": {
+  "properties": {
+   "plan_id": {
+    "title": "Plan Id",
+    "type": "string"
+   },
+   "action": {
+    "default": "prepare",
+    "enum": [
+     "prepare",
+     "preview_batch",
+     "start"
+    ],
+    "title": "Action",
+    "type": "string"
+   },
+   "confirm_solve": {
+    "default": false,
+    "title": "Confirm Solve",
+    "type": "boolean"
+   },
+   "authorization_id": {
+    "default": "",
+    "title": "Authorization Id",
+    "type": "string"
+   }
+  },
+  "required": [
+   "plan_id"
+  ],
+  "title": "edem_calibrationArguments",
+  "type": "object"
+ },
+ "edem_score_results": {
+  "$defs": {
+   "Axis": {
+    "additionalProperties": false,
+    "properties": {
+     "field": {
+      "enum": [
+       "density",
+       "shear_pa",
+       "poisson",
+       "static_friction",
+       "rolling_friction",
+       "restitution"
+      ],
+      "title": "Field",
+      "type": "string"
+     },
+     "target": {
+      "minLength": 1,
+      "title": "Target",
+      "type": "string"
+     },
+     "low": {
+      "title": "Low",
+      "type": "number"
+     },
+     "high": {
+      "title": "High",
+      "type": "number"
+     },
+     "scale": {
+      "default": "linear",
+      "enum": [
+       "linear",
+       "log"
+      ],
+      "title": "Scale",
+      "type": "string"
+     }
+    },
+    "required": [
+     "field",
+     "target",
+     "low",
+     "high"
+    ],
+    "title": "Axis",
+    "type": "object"
+   },
+   "Target": {
+    "additionalProperties": false,
+    "properties": {
+     "metric": {
+      "enum": [
+       "count",
+       "mass_kg",
+       "volume_m3",
+       "solid_fraction",
+       "mean_speed_m_s",
+       "max_speed_m_s",
+       "mean_x_m",
+       "mean_y_m",
+       "mean_z_m",
+       "mean_vx_m_s",
+       "mean_vy_m_s",
+       "mean_vz_m_s"
+      ],
+      "title": "Metric",
+      "type": "string"
+     },
+     "time_s": {
+      "exclusiveMinimum": 0,
+      "title": "Time S",
+      "type": "number"
+     },
+     "observed": {
+      "title": "Observed",
+      "type": "number"
+     },
+     "tolerance": {
+      "exclusiveMinimum": 0,
+      "title": "Tolerance",
+      "type": "number"
+     },
+     "weight": {
+      "default": 1,
+      "exclusiveMinimum": 0,
+      "title": "Weight",
+      "type": "number"
+     },
+     "time_tolerance_s": {
+      "default": 0.0005,
+      "minimum": 0,
+      "title": "Time Tolerance S",
+      "type": "number"
+     }
+    },
+    "required": [
+     "metric",
+     "time_s",
+     "observed",
+     "tolerance"
+    ],
+    "title": "Target",
+    "type": "object"
+   }
+  },
+  "properties": {
+   "paths": {
+    "items": {
+     "type": "string"
+    },
+    "title": "Paths",
+    "type": "array"
+   },
+   "axes": {
+    "items": {
+     "$ref": "#/$defs/Axis"
+    },
+    "title": "Axes",
+    "type": "array"
+   },
+   "targets": {
+    "items": {
+     "$ref": "#/$defs/Target"
+    },
+    "title": "Targets",
+    "type": "array"
+   },
+   "target_source": {
+    "title": "Target Source",
+    "type": "string"
+   },
+   "particle": {
+    "default": "",
+    "title": "Particle",
+    "type": "string"
+   },
+   "box_m": {
+    "anyOf": [
+     {
+      "items": {
+       "items": {
+        "type": "number"
+       },
+       "maxItems": 3,
+       "minItems": 3,
+       "type": "array"
+      },
+      "maxItems": 2,
+      "minItems": 2,
+      "type": "array"
+     },
+     {
+      "type": "null"
+     }
+    ],
+    "default": null,
+    "title": "Box M"
+   }
+  },
+  "required": [
+   "paths",
+   "axes",
+   "targets",
+   "target_source"
+  ],
+  "title": "edem_score_resultsArguments",
+  "type": "object"
+ },
+ "edem_plan_coupling": {
+  "properties": {
+   "dem_step_s": {
+    "title": "Dem Step S",
+    "type": "number"
+   },
+   "cfd_step_s": {
+    "title": "Cfd Step S",
+    "type": "number"
+   },
+   "end_s": {
+    "title": "End S",
+    "type": "number"
+   },
+   "max_distance_m": {
+    "title": "Max Distance M",
+    "type": "number"
+   },
+   "start_s": {
+    "default": 0.0,
+    "title": "Start S",
+    "type": "number"
+   }
+  },
+  "required": [
+   "dem_step_s",
+   "cfd_step_s",
+   "end_s",
+   "max_distance_m"
+  ],
+  "title": "edem_plan_couplingArguments",
+  "type": "object"
+ },
+ "edem_coupling_status": {
+  "properties": {
+   "folder": {
+    "default": "",
+    "title": "Folder",
+    "type": "string"
+   }
+  },
+  "title": "edem_coupling_statusArguments",
+  "type": "object"
+ },
+ "edem_replay_coupling": {
+  "$defs": {
+   "Cell": {
+    "additionalProperties": false,
+    "properties": {
+     "center_m": {
+      "items": {
+       "type": "number"
+      },
+      "maxItems": 3,
+      "minItems": 3,
+      "title": "Center M",
+      "type": "array"
+     },
+     "velocity_m_s": {
+      "items": {
+       "type": "number"
+      },
+      "maxItems": 3,
+      "minItems": 3,
+      "title": "Velocity M S",
+      "type": "array"
+     },
+     "density_kg_m3": {
+      "exclusiveMinimum": 0,
+      "title": "Density Kg M3",
+      "type": "number"
+     },
+     "viscosity_pa_s": {
+      "exclusiveMinimum": 0,
+      "title": "Viscosity Pa S",
+      "type": "number"
+     },
+     "volume_m3": {
+      "exclusiveMinimum": 0,
+      "title": "Volume M3",
+      "type": "number"
+     }
+    },
+    "required": [
+     "center_m",
+     "velocity_m_s",
+     "density_kg_m3",
+     "viscosity_pa_s",
+     "volume_m3"
+    ],
+    "title": "Cell",
+    "type": "object"
+   }
+  },
+  "properties": {
+   "path": {
+    "title": "Path",
+    "type": "string"
+   },
+   "time_s": {
+    "title": "Time S",
+    "type": "number"
+   },
+   "cells": {
+    "items": {
+     "$ref": "#/$defs/Cell"
+    },
+    "title": "Cells",
+    "type": "array"
+   },
+   "max_distance_m": {
+    "title": "Max Distance M",
+    "type": "number"
+   },
+   "fluid_source": {
+    "title": "Fluid Source",
+    "type": "string"
+   },
+   "time_tolerance_s": {
+    "default": 0.0005,
+    "title": "Time Tolerance S",
+    "type": "number"
+   },
+   "particle": {
+    "default": "",
+    "title": "Particle",
+    "type": "string"
+   }
+  },
+  "required": [
+   "path",
+   "time_s",
+   "cells",
+   "max_distance_m",
+   "fluid_source"
+  ],
+  "title": "edem_replay_couplingArguments",
+  "type": "object"
+ },
+ "edem_plan_queue": {
+  "$defs": {
+   "Task": {
+    "additionalProperties": false,
+    "properties": {
+     "label": {
+      "maxLength": 64,
+      "minLength": 1,
+      "title": "Label",
+      "type": "string"
+     },
+     "path": {
+      "title": "Path",
+      "type": "string"
+     },
+     "total_time_s": {
+      "exclusiveMinimum": 0,
+      "title": "Total Time S",
+      "type": "number"
+     },
+     "write_interval_s": {
+      "exclusiveMinimum": 0,
+      "title": "Write Interval S",
+      "type": "number"
+     },
+     "step_s": {
+      "exclusiveMinimum": 0,
+      "title": "Step S",
+      "type": "number"
+     },
+     "mode": {
+      "default": "initial",
+      "enum": [
+       "initial",
+       "continue"
+      ],
+      "title": "Mode",
+      "type": "string"
+     },
+     "engine": {
+      "default": "CUDA",
+      "enum": [
+       "CUDA",
+       "CPU"
+      ],
+      "title": "Engine",
+      "type": "string"
+     },
+     "device": {
+      "default": 0,
+      "title": "Device",
+      "type": "integer"
+     },
+     "threads": {
+      "default": 4,
+      "title": "Threads",
+      "type": "integer"
+     },
+     "checkpoint_every": {
+      "default": 50,
+      "title": "Checkpoint Every",
+      "type": "integer"
+     },
+     "timeout_s": {
+      "default": 3600,
+      "title": "Timeout S",
+      "type": "integer"
+     },
+     "max_mib": {
+      "default": 2048,
+      "title": "Max Mib",
+      "type": "integer"
+     }
+    },
+    "required": [
+     "label",
+     "path",
+     "total_time_s",
+     "write_interval_s",
+     "step_s"
+    ],
+    "title": "Task",
+    "type": "object"
+   }
+  },
+  "properties": {
+   "tasks": {
+    "items": {
+     "$ref": "#/$defs/Task"
+    },
+    "title": "Tasks",
+    "type": "array"
+   },
+   "on_failure": {
+    "default": "stop",
+    "enum": [
+     "stop",
+     "skip"
+    ],
+    "title": "On Failure",
+    "type": "string"
+   }
+  },
+  "required": [
+   "tasks"
+  ],
+  "title": "edem_plan_queueArguments",
+  "type": "object"
+ },
+ "edem_queue": {
+  "properties": {
+   "identifier": {
+    "title": "Identifier",
+    "type": "string"
+   },
+   "action": {
+    "default": "status",
+    "enum": [
+     "status",
+     "start",
+     "pause",
+     "cancel",
+     "plan_remaining"
+    ],
+    "title": "Action",
+    "type": "string"
+   },
+   "confirm_solve": {
+    "default": false,
+    "title": "Confirm Solve",
+    "type": "boolean"
+   },
+   "authorization_id": {
+    "default": "",
+    "title": "Authorization Id",
+    "type": "string"
+   }
+  },
+  "required": [
+   "identifier"
+  ],
+  "title": "edem_queueArguments",
+  "type": "object"
+ },
+ "edem_diagnose": {
+  "properties": {
+   "job_id": {
+    "title": "Job Id",
+    "type": "string"
+   }
+  },
+  "required": [
+   "job_id"
+  ],
+  "title": "edem_diagnoseArguments",
+  "type": "object"
+ },
+ "edem_job_dashboard": {
+  "properties": {
+   "job_id": {
+    "title": "Job Id",
+    "type": "string"
+   }
+  },
+  "required": [
+   "job_id"
+  ],
+  "title": "edem_job_dashboardArguments",
+  "type": "object"
+ },
+ "edem_compare_projects": {
+  "properties": {
+   "left": {
+    "title": "Left",
+    "type": "string"
+   },
+   "right": {
+    "title": "Right",
+    "type": "string"
+   }
+  },
+  "required": [
+   "left",
+   "right"
+  ],
+  "title": "edem_compare_projectsArguments",
+  "type": "object"
+ },
+ "edem_compare_results": {
+  "properties": {
+   "paths": {
+    "items": {
+     "type": "string"
+    },
+    "title": "Paths",
+    "type": "array"
+   },
+   "metric": {
+    "default": "count",
+    "enum": [
+     "count",
+     "mass_kg",
+     "mean_speed_m_s",
+     "max_speed_m_s",
+     "solid_fraction",
+     "mean_x_m",
+     "mean_y_m",
+     "mean_z_m"
+    ],
+    "title": "Metric",
+    "type": "string"
+   },
+   "start_s": {
+    "default": 0.0,
+    "title": "Start S",
+    "type": "number"
+   },
+   "end_s": {
+    "anyOf": [
+     {
+      "type": "number"
+     },
+     {
+      "type": "null"
+     }
+    ],
+    "default": null,
+    "title": "End S"
+   },
+   "time_tolerance_s": {
+    "default": 0.0005,
+    "title": "Time Tolerance S",
+    "type": "number"
+   },
+   "particle": {
+    "default": "",
+    "title": "Particle",
+    "type": "string"
+   }
+  },
+  "required": [
+   "paths"
+  ],
+  "title": "edem_compare_resultsArguments",
+  "type": "object"
+ },
+ "edem_archive": {
+  "properties": {
+   "path": {
+    "title": "Path",
+    "type": "string"
+   }
+  },
+  "required": [
+   "path"
+  ],
+  "title": "edem_archiveArguments",
+  "type": "object"
+ },
+ "edem_verify_archive": {
+  "properties": {
+   "archive_id": {
+    "title": "Archive Id",
+    "type": "string"
+   },
+   "trial_read": {
+    "default": false,
+    "title": "Trial Read",
+    "type": "boolean"
+   }
+  },
+  "required": [
+   "archive_id"
+  ],
+  "title": "edem_verify_archiveArguments",
+  "type": "object"
+ },
+ "edem_mixing_index": {
+  "properties": {
+   "path": {
+    "title": "Path",
+    "type": "string"
+   },
+   "axis": {
+    "enum": [
+     "X",
+     "Y",
+     "Z"
+    ],
+    "title": "Axis",
+    "type": "string"
+   },
+   "split_m": {
+    "title": "Split M",
+    "type": "number"
+   },
+   "start_s": {
+    "title": "Start S",
+    "type": "number"
+   },
+   "bin_width_m": {
+    "title": "Bin Width M",
+    "type": "number"
+   },
+   "particle": {
+    "default": "",
+    "title": "Particle",
+    "type": "string"
+   },
+   "end_s": {
+    "anyOf": [
+     {
+      "type": "number"
+     },
+     {
+      "type": "null"
+     }
+    ],
+    "default": null,
+    "title": "End S"
+   },
+   "stride": {
+    "default": 1,
+    "title": "Stride",
+    "type": "integer"
+   }
+  },
+  "required": [
+   "path",
+   "axis",
+   "split_m",
+   "start_s",
+   "bin_width_m"
+  ],
+  "title": "edem_mixing_indexArguments",
+  "type": "object"
+ },
+ "edem_cleanup": {
+  "properties": {
+   "job_id": {
+    "title": "Job Id",
+    "type": "string"
+   },
+   "deck_id": {
+    "default": "",
+    "title": "Deck Id",
+    "type": "string"
+   },
+   "archive_id": {
+    "default": "",
+    "title": "Archive Id",
+    "type": "string"
+   },
+   "confirm_token": {
+    "default": "",
+    "title": "Confirm Token",
+    "type": "string"
+   },
+   "authorization_id": {
+    "default": "",
+    "title": "Authorization Id",
+    "type": "string"
+   }
+  },
+  "required": [
+   "job_id"
+  ],
+  "title": "edem_cleanupArguments",
+  "type": "object"
+ },
+ "edem_compare_reports": {
+  "properties": {
+   "export_ids": {
+    "items": {
+     "type": "string"
+    },
+    "title": "Export Ids",
+    "type": "array"
+   },
+   "metric": {
+    "default": "mean_speed_m_s",
+    "enum": [
+     "count",
+     "mass_kg",
+     "mean_speed_m_s",
+     "max_speed_m_s",
+     "solid_fraction",
+     "mean_x_m",
+     "mean_y_m",
+     "mean_z_m"
+    ],
+    "title": "Metric",
+    "type": "string"
+   },
+   "time_tolerance_s": {
+    "default": 0.0005,
+    "title": "Time Tolerance S",
+    "type": "number"
+   }
+  },
+  "required": [
+   "export_ids"
+  ],
+  "title": "edem_compare_reportsArguments",
+  "type": "object"
+ },
+ "edem_loss_review": {
+  "properties": {
+   "history_id": {
+    "title": "History Id",
+    "type": "string"
+   },
+   "visual_id": {
+    "title": "Visual Id",
+    "type": "string"
+   },
+   "axis": {
+    "default": "X",
+    "enum": [
+     "X",
+     "Y",
+     "Z"
+    ],
+    "title": "Axis",
+    "type": "string"
+   },
+   "bins": {
+    "default": 12,
+    "title": "Bins",
+    "type": "integer"
+   }
+  },
+  "required": [
+   "history_id",
+   "visual_id"
+  ],
+  "title": "edem_loss_reviewArguments",
+  "type": "object"
+ },
+ "edem_plan_opacity": {
+  "properties": {
+   "path": {
+    "title": "Path",
+    "type": "string"
+   },
+   "geometry": {
+    "title": "Geometry",
+    "type": "string"
+   },
+   "opacity": {
+    "title": "Opacity",
+    "type": "number"
+   },
+   "geometry_id": {
+    "anyOf": [
+     {
+      "type": "integer"
+     },
+     {
+      "type": "null"
+     }
+    ],
+    "default": null,
+    "title": "Geometry Id"
+   }
+  },
+  "required": [
+   "path",
+   "geometry",
+   "opacity"
+  ],
+  "title": "edem_plan_opacityArguments",
+  "type": "object"
+ },
+ "edem_apply_opacity": {
+  "properties": {
+   "plan_id": {
+    "title": "Plan Id",
+    "type": "string"
+   }
+  },
+  "required": [
+   "plan_id"
+  ],
+  "title": "edem_apply_opacityArguments",
+  "type": "object"
+ },
+ "edem_authorize": {
+  "properties": {
+   "target": {
+    "enum": [
+     "edem_start_run",
+     "edem_run_sweep",
+     "edem_compute",
+     "edem_queue",
+     "edem_calibration",
+     "edem_cleanup",
+     "solve"
+    ],
+    "title": "Target",
+    "type": "string"
+   },
+   "arguments": {
+    "additionalProperties": true,
+    "title": "Arguments",
+    "type": "object"
+   },
+   "confirmation": {
+    "enum": [
+     "SOLVE",
+     "DELETE"
+    ],
+    "title": "Confirmation",
+    "type": "string"
+   }
+  },
+  "required": [
+   "target",
+   "arguments",
+   "confirmation"
+  ],
+  "title": "edem_authorizeArguments",
+  "type": "object"
+ },
+ "edem_read_objects": {
+  "properties": {
+   "path": {
+    "title": "Path",
+    "type": "string"
+   },
+   "collection": {
+    "enum": [
+     "dependencies",
+     "rig",
+     "shapes",
+     "chains",
+     "kinematics",
+     "packing",
+     "parts",
+     "factories",
+     "work_functions",
+     "periodic"
+    ],
+    "title": "Collection",
+    "type": "string"
+   },
+   "key": {
+    "default": "",
+    "title": "Key",
+    "type": "string"
+   },
+   "offset": {
+    "default": 0,
+    "title": "Offset",
+    "type": "integer"
+   },
+   "limit": {
+    "default": 20,
+    "title": "Limit",
+    "type": "integer"
+   }
+  },
+  "required": [
+   "path",
+   "collection"
+  ],
+  "title": "edem_read_objectsArguments",
+  "type": "object"
+ },
+ "edem_plan_recipe": {
+  "$defs": {
+   "Assignment": {
+    "additionalProperties": false,
+    "properties": {
+     "ids": {
+      "items": {
+       "type": "integer"
+      },
+      "maxItems": 500,
+      "minItems": 1,
+      "title": "Ids",
+      "type": "array"
+     },
+     "material": {
+      "pattern": "^[A-Za-z][A-Za-z0-9_]{0,47}$",
+      "title": "Material",
+      "type": "string"
+     }
+    },
+    "required": [
+     "ids",
+     "material"
+    ],
+    "title": "Assignment",
+    "type": "object"
+   },
+   "Ball": {
+    "additionalProperties": false,
+    "properties": {
+     "center_m": {
+      "items": {
+       "type": "number"
+      },
+      "maxItems": 3,
+      "minItems": 3,
+      "title": "Center M",
+      "type": "array"
+     },
+     "radius_m": {
+      "exclusiveMinimum": 0,
+      "title": "Radius M",
+      "type": "number"
+     },
+     "contact_m": {
+      "anyOf": [
+       {
+        "exclusiveMinimum": 0,
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Contact M"
+     }
+    },
+    "required": [
+     "center_m",
+     "radius_m"
+    ],
+    "title": "Ball",
+    "type": "object"
+   },
+   "Box": {
+    "additionalProperties": false,
+    "properties": {
+     "name": {
+      "pattern": "^[A-Za-z][A-Za-z0-9_]{0,47}$",
+      "title": "Name",
+      "type": "string"
+     },
+     "kind": {
+      "enum": [
+       "Virtual",
+       "Physical"
+      ],
+      "title": "Kind",
+      "type": "string"
+     },
+     "center_m": {
+      "items": {
+       "type": "number"
+      },
+      "maxItems": 3,
+      "minItems": 3,
+      "title": "Center M",
+      "type": "array"
+     },
+     "size_m": {
+      "items": {
+       "type": "number"
+      },
+      "maxItems": 3,
+      "minItems": 3,
+      "title": "Size M",
+      "type": "array"
+     },
+     "material": {
+      "default": "",
+      "title": "Material",
+      "type": "string"
+     }
+    },
+    "required": [
+     "name",
+     "kind",
+     "center_m",
+     "size_m"
+    ],
+    "title": "Box",
+    "type": "object"
+   },
+   "Contact": {
+    "additionalProperties": false,
+    "properties": {
+     "a": {
+      "pattern": "^[A-Za-z][A-Za-z0-9_]{0,47}$",
+      "title": "A",
+      "type": "string"
+     },
+     "b": {
+      "pattern": "^[A-Za-z][A-Za-z0-9_]{0,47}$",
+      "title": "B",
+      "type": "string"
+     },
+     "restitution": {
+      "maximum": 1,
+      "minimum": 0,
+      "title": "Restitution",
+      "type": "number"
+     },
+     "static": {
+      "minimum": 0,
+      "title": "Static",
+      "type": "number"
+     },
+     "rolling": {
+      "minimum": 0,
+      "title": "Rolling",
+      "type": "number"
+     }
+    },
+    "required": [
+     "a",
+     "b",
+     "restitution",
+     "static",
+     "rolling"
+    ],
+    "title": "Contact",
+    "type": "object"
+   },
+   "Distribution": {
+    "additionalProperties": false,
+    "properties": {
+     "particle": {
+      "title": "Particle",
+      "type": "string"
+     },
+     "basis": {
+      "enum": [
+       "radius",
+       "volume"
+      ],
+      "title": "Basis",
+      "type": "string"
+     },
+     "scales": {
+      "items": {
+       "exclusiveMinimum": 0,
+       "type": "number"
+      },
+      "maxItems": 500,
+      "minItems": 1,
+      "title": "Scales",
+      "type": "array"
+     },
+     "mass_pct": {
+      "items": {
+       "exclusiveMinimum": 0,
+       "type": "number"
+      },
+      "title": "Mass Pct",
+      "type": "array"
+     }
+    },
+    "required": [
+     "particle",
+     "basis",
+     "scales",
+     "mass_pct"
+    ],
+    "title": "Distribution",
+    "type": "object"
+   },
+   "Edit": {
+    "additionalProperties": false,
+    "properties": {
+     "action": {
+      "enum": [
+       "delete",
+       "rename",
+       "copy",
+       "replace"
+      ],
+      "title": "Action",
+      "type": "string"
+     },
+     "geometry_id": {
+      "minimum": 0,
+      "title": "Geometry Id",
+      "type": "integer"
+     },
+     "name": {
+      "maxLength": 200,
+      "minLength": 1,
+      "title": "Name",
+      "type": "string"
+     },
+     "new_name": {
+      "anyOf": [
+       {
+        "pattern": "^[A-Za-z][A-Za-z0-9_]{0,47}$",
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "New Name"
+     },
+     "to_id": {
+      "anyOf": [
+       {
+        "minimum": 0,
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "To Id"
+     }
+    },
+    "required": [
+     "action",
+     "geometry_id",
+     "name"
+    ],
+    "title": "Edit",
+    "type": "object"
+   },
+   "Factory": {
+    "additionalProperties": false,
+    "properties": {
+     "name": {
+      "pattern": "^[A-Za-z][A-Za-z0-9_]{0,47}$",
+      "title": "Name",
+      "type": "string"
+     },
+     "geometry": {
+      "title": "Geometry",
+      "type": "string"
+     },
+     "material": {
+      "title": "Material",
+      "type": "string"
+     },
+     "basis": {
+      "enum": [
+       "mass",
+       "number"
+      ],
+      "title": "Basis",
+      "type": "string"
+     },
+     "total": {
+      "exclusiveMinimum": 0,
+      "title": "Total",
+      "type": "number"
+     },
+     "rate_per_s": {
+      "exclusiveMinimum": 0,
+      "title": "Rate Per S",
+      "type": "number"
+     },
+     "velocity_m_s": {
+      "items": {
+       "type": "number"
+      },
+      "maxItems": 3,
+      "minItems": 3,
+      "title": "Velocity M S",
+      "type": "array"
+     },
+     "start_s": {
+      "minimum": 0,
+      "title": "Start S",
+      "type": "number"
+     }
+    },
+    "required": [
+     "name",
+     "geometry",
+     "material",
+     "basis",
+     "total",
+     "rate_per_s",
+     "velocity_m_s",
+     "start_s"
+    ],
+    "title": "Factory",
+    "type": "object"
+   },
+   "Feed": {
+    "additionalProperties": false,
+    "properties": {
+     "name": {
+      "pattern": "^[A-Za-z][A-Za-z0-9_]{0,47}$",
+      "title": "Name",
+      "type": "string"
+     },
+     "existing": {
+      "default": false,
+      "title": "Existing",
+      "type": "boolean"
+     },
+     "material": {
+      "anyOf": [
+       {
+        "pattern": "^[A-Za-z][A-Za-z0-9_]{0,47}$",
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Material"
+     },
+     "center_m": {
+      "anyOf": [
+       {
+        "items": {
+         "type": "number"
+        },
+        "maxItems": 3,
+        "minItems": 3,
+        "type": "array"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Center M"
+     },
+     "half_u_m": {
+      "anyOf": [
+       {
+        "items": {
+         "type": "number"
+        },
+        "maxItems": 3,
+        "minItems": 3,
+        "type": "array"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Half U M"
+     },
+     "half_v_m": {
+      "anyOf": [
+       {
+        "items": {
+         "type": "number"
+        },
+        "maxItems": 3,
+        "minItems": 3,
+        "type": "array"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Half V M"
+     },
+     "velocity_m_s": {
+      "items": {
+       "type": "number"
+      },
+      "maxItems": 3,
+      "minItems": 3,
+      "title": "Velocity M S",
+      "type": "array"
+     },
+     "count": {
+      "exclusiveMinimum": 0,
+      "maximum": 2147483647,
+      "title": "Count",
+      "type": "integer"
+     },
+     "rate_s": {
+      "exclusiveMinimum": 0,
+      "title": "Rate S",
+      "type": "number"
+     },
+     "start_s": {
+      "default": 1e-12,
+      "minimum": 0,
+      "title": "Start S",
+      "type": "number"
+     }
+    },
+    "required": [
+     "name",
+     "velocity_m_s",
+     "count",
+     "rate_s"
+    ],
+    "title": "Feed",
+    "type": "object"
+   },
+   "Flow": {
+    "additionalProperties": false,
+    "properties": {
+     "density_kg_m3": {
+      "exclusiveMinimum": 0,
+      "title": "Density Kg M3",
+      "type": "number"
+     },
+     "viscosity_pa_s": {
+      "exclusiveMinimum": 0,
+      "title": "Viscosity Pa S",
+      "type": "number"
+     },
+     "velocity_m_s": {
+      "items": {
+       "type": "number"
+      },
+      "maxItems": 3,
+      "minItems": 3,
+      "title": "Velocity M S",
+      "type": "array"
+     },
+     "scale": {
+      "exclusiveMinimum": 0,
+      "title": "Scale",
+      "type": "number"
+     }
+    },
+    "required": [
+     "density_kg_m3",
+     "viscosity_pa_s",
+     "velocity_m_s",
+     "scale"
+    ],
+    "title": "Flow",
+    "type": "object"
+   },
+   "Force": {
+    "additionalProperties": false,
+    "properties": {
+     "equations_N": {
+      "items": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "number"
+        }
+       ]
+      },
+      "maxItems": 3,
+      "minItems": 3,
+      "title": "Equations N",
+      "type": "array"
+     },
+     "initial_m_s": {
+      "items": {
+       "type": "number"
+      },
+      "maxItems": 3,
+      "minItems": 3,
+      "title": "Initial M S",
+      "type": "array"
+     },
+     "axes": {
+      "default": [],
+      "items": {
+       "items": {
+        "type": "number"
+       },
+       "maxItems": 3,
+       "minItems": 3,
+       "type": "array"
+      },
+      "maxItems": 2,
+      "title": "Axes",
+      "type": "array"
+     },
+     "speed_cap_m_s": {
+      "anyOf": [
+       {
+        "exclusiveMinimum": 0,
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Speed Cap M S"
+     },
+     "gravity": {
+      "default": false,
+      "title": "Gravity",
+      "type": "boolean"
+     }
+    },
+    "required": [
+     "equations_N",
+     "initial_m_s"
+    ],
+    "title": "Force",
+    "type": "object"
+   },
+   "Inlet": {
+    "additionalProperties": false,
+    "properties": {
+     "name": {
+      "pattern": "^[A-Za-z][A-Za-z0-9_]{0,47}$",
+      "title": "Name",
+      "type": "string"
+     },
+     "center_m": {
+      "items": {
+       "type": "number"
+      },
+      "maxItems": 3,
+      "minItems": 3,
+      "title": "Center M",
+      "type": "array"
+     },
+     "half_u_m": {
+      "items": {
+       "type": "number"
+      },
+      "maxItems": 3,
+      "minItems": 3,
+      "title": "Half U M",
+      "type": "array"
+     },
+     "half_v_m": {
+      "items": {
+       "type": "number"
+      },
+      "maxItems": 3,
+      "minItems": 3,
+      "title": "Half V M",
+      "type": "array"
+     }
+    },
+    "required": [
+     "name",
+     "center_m",
+     "half_u_m",
+     "half_v_m"
+    ],
+    "title": "Inlet",
+    "type": "object"
+   },
+   "Instances": {
+    "additionalProperties": false,
+    "properties": {
+     "particle": {
+      "title": "Particle",
+      "type": "string"
+     },
+     "positions": {
+      "items": {
+       "items": {
+        "type": "number"
+       },
+       "maxItems": 3,
+       "minItems": 3,
+       "type": "array"
+      },
+      "maxItems": 5000,
+      "minItems": 1,
+      "title": "Positions",
+      "type": "array"
+     },
+     "velocities": {
+      "anyOf": [
+       {
+        "items": {
+         "items": {
+          "type": "number"
+         },
+         "maxItems": 3,
+         "minItems": 3,
+         "type": "array"
+        },
+        "type": "array"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Velocities"
+     },
+     "ang_velocities": {
+      "anyOf": [
+       {
+        "items": {
+         "items": {
+          "type": "number"
+         },
+         "maxItems": 3,
+         "minItems": 3,
+         "type": "array"
+        },
+        "type": "array"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Ang Velocities"
+     },
+     "orientations": {
+      "anyOf": [
+       {
+        "items": {
+         "items": {
+          "type": "number"
+         },
+         "type": "array"
+        },
+        "type": "array"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Orientations"
+     },
+     "scales": {
+      "anyOf": [
+       {
+        "items": {
+         "exclusiveMinimum": 0,
+         "type": "number"
+        },
+        "type": "array"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Scales"
+     }
+    },
+    "required": [
+     "particle",
+     "positions"
+    ],
+    "title": "Instances",
+    "type": "object"
+   },
+   "Knot": {
+    "additionalProperties": false,
+    "properties": {
+     "time_s": {
+      "minimum": 0,
+      "title": "Time S",
+      "type": "number"
+     },
+     "speed": {
+      "description": "平移 m/s 或旋转 rpm",
+      "title": "Speed",
+      "type": "number"
+     }
+    },
+    "required": [
+     "time_s",
+     "speed"
+    ],
+    "title": "Knot",
+    "type": "object"
+   },
+   "Loop": {
+    "additionalProperties": false,
+    "properties": {
+     "every_s": {
+      "exclusiveMinimum": 0,
+      "title": "Every S",
+      "type": "number"
+     },
+     "until_s": {
+      "exclusiveMinimum": 0,
+      "title": "Until S",
+      "type": "number"
+     }
+    },
+    "required": [
+     "every_s",
+     "until_s"
+    ],
+    "title": "Loop",
+    "type": "object"
+   },
+   "Material": {
+    "additionalProperties": false,
+    "properties": {
+     "name": {
+      "pattern": "^[A-Za-z][A-Za-z0-9_]{0,47}$",
+      "title": "Name",
+      "type": "string"
+     },
+     "bulk": {
+      "title": "Bulk",
+      "type": "boolean"
+     },
+     "poisson": {
+      "exclusiveMaximum": 0.5,
+      "minimum": 0,
+      "title": "Poisson",
+      "type": "number"
+     },
+     "density_kg_m3": {
+      "exclusiveMinimum": 0,
+      "title": "Density Kg M3",
+      "type": "number"
+     },
+     "shear_pa": {
+      "exclusiveMinimum": 0,
+      "title": "Shear Pa",
+      "type": "number"
+     },
+     "work_function": {
+      "default": 0,
+      "minimum": 0,
+      "title": "Work Function",
+      "type": "number"
+     }
+    },
+    "required": [
+     "name",
+     "bulk",
+     "poisson",
+     "density_kg_m3",
+     "shear_pa"
+    ],
+    "title": "Material",
+    "type": "object"
+   },
+   "MeshCopy": {
+    "additionalProperties": false,
+    "properties": {
+     "ids": {
+      "items": {
+       "type": "integer"
+      },
+      "maxItems": 500,
+      "minItems": 1,
+      "title": "Ids",
+      "type": "array"
+     },
+     "axis": {
+      "default": [
+       0.0,
+       0.0,
+       1.0
+      ],
+      "items": {
+       "type": "number"
+      },
+      "maxItems": 3,
+      "minItems": 3,
+      "title": "Axis",
+      "type": "array"
+     },
+     "angle_deg": {
+      "default": 0.0,
+      "title": "Angle Deg",
+      "type": "number"
+     },
+     "pivot_m": {
+      "default": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "items": {
+       "type": "number"
+      },
+      "maxItems": 3,
+      "minItems": 3,
+      "title": "Pivot M",
+      "type": "array"
+     },
+     "translate_m": {
+      "default": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "items": {
+       "type": "number"
+      },
+      "maxItems": 3,
+      "minItems": 3,
+      "title": "Translate M",
+      "type": "array"
+     },
+     "name": {
+      "pattern": "^[A-Za-z][A-Za-z0-9_]{0,47}$",
+      "title": "Name",
+      "type": "string"
+     },
+     "scale": {
+      "default": 1.0,
+      "exclusiveMinimum": 0,
+      "title": "Scale",
+      "type": "number"
+     },
+     "kind": {
+      "enum": [
+       "Physical",
+       "Virtual"
+      ],
+      "title": "Kind",
+      "type": "string"
+     },
+     "material": {
+      "default": "",
+      "title": "Material",
+      "type": "string"
+     }
+    },
+    "required": [
+     "ids",
+     "name",
+     "kind"
+    ],
+    "title": "MeshCopy",
+    "type": "object"
+   },
+   "Model": {
+    "additionalProperties": false,
+    "properties": {
+     "name": {
+      "title": "Name",
+      "type": "string"
+     },
+     "pairs": {
+      "additionalProperties": {
+       "items": {
+        "type": "number"
+       },
+       "type": "array"
+      },
+      "default": {},
+      "title": "Pairs",
+      "type": "object"
+     },
+     "rolling": {
+      "anyOf": [
+       {
+        "$ref": "#/$defs/Rolling"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null
+     },
+     "flow": {
+      "anyOf": [
+       {
+        "$ref": "#/$defs/Flow"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null
+     },
+     "screen_m": {
+      "anyOf": [
+       {
+        "exclusiveMinimum": 0,
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Screen M"
+     },
+     "torque_feedback": {
+      "anyOf": [
+       {
+        "type": "boolean"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Torque Feedback"
+     },
+     "yield_pa": {
+      "additionalProperties": {
+       "exclusiveMinimum": 0,
+       "type": "number"
+      },
+      "default": {},
+      "title": "Yield Pa",
+      "type": "object"
+     },
+     "conductivity_W_mK": {
+      "additionalProperties": {
+       "exclusiveMinimum": 0,
+       "type": "number"
+      },
+      "default": {},
+      "title": "Conductivity W Mk",
+      "type": "object"
+     },
+     "wall_K": {
+      "additionalProperties": {
+       "exclusiveMinimum": 0,
+       "type": "number"
+      },
+      "default": {},
+      "title": "Wall K",
+      "type": "object"
+     },
+     "heat_capacity_J_kgK": {
+      "additionalProperties": {
+       "exclusiveMinimum": 0,
+       "type": "number"
+      },
+      "default": {},
+      "title": "Heat Capacity J Kgk",
+      "type": "object"
+     }
+    },
+    "required": [
+     "name"
+    ],
+    "title": "Model",
+    "type": "object"
+   },
+   "Motion": {
+    "additionalProperties": false,
+    "properties": {
+     "ids": {
+      "items": {
+       "type": "integer"
+      },
+      "maxItems": 500,
+      "minItems": 1,
+      "title": "Ids",
+      "type": "array"
+     },
+     "kind": {
+      "enum": [
+       "Linear Rotation",
+       "Linear Translation",
+       "Sinusoidal Rotation",
+       "Sinusoidal Translation",
+       "Conveyor Translation",
+       "Conveyor Rotation",
+       "Force Translation",
+       "Torque Rotation"
+      ],
+      "title": "Kind",
+      "type": "string"
+     },
+     "name": {
+      "pattern": "^[A-Za-z][A-Za-z0-9_]{0,47}$",
+      "title": "Name",
+      "type": "string"
+     },
+     "start_s": {
+      "minimum": 0,
+      "title": "Start S",
+      "type": "number"
+     },
+     "end_s": {
+      "exclusiveMinimum": 0,
+      "title": "End S",
+      "type": "number"
+     },
+     "start_m": {
+      "anyOf": [
+       {
+        "items": {
+         "type": "number"
+        },
+        "maxItems": 3,
+        "minItems": 3,
+        "type": "array"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Start M"
+     },
+     "end_m": {
+      "anyOf": [
+       {
+        "items": {
+         "type": "number"
+        },
+        "maxItems": 3,
+        "minItems": 3,
+        "type": "array"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "End M"
+     },
+     "speed": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "description": "旋转 rpm，平移 m/s",
+      "title": "Speed"
+     },
+     "acceleration": {
+      "default": 0,
+      "description": "rad/s² 或 m/s²",
+      "title": "Acceleration",
+      "type": "number"
+     },
+     "body": {
+      "default": false,
+      "title": "Body",
+      "type": "boolean"
+     },
+     "coordinate": {
+      "default": "world",
+      "enum": [
+       "world",
+       "local"
+      ],
+      "title": "Coordinate",
+      "type": "string"
+     },
+     "point_m": {
+      "anyOf": [
+       {
+        "items": {
+         "type": "number"
+        },
+        "maxItems": 3,
+        "minItems": 3,
+        "type": "array"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Point M"
+     },
+     "pivot": {
+      "default": "manual",
+      "enum": [
+       "manual",
+       "center",
+       "axis_start"
+      ],
+      "title": "Pivot",
+      "type": "string"
+     },
+     "loop": {
+      "anyOf": [
+       {
+        "$ref": "#/$defs/Loop"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null
+     },
+     "oscillation": {
+      "anyOf": [
+       {
+        "$ref": "#/$defs/Oscillation"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null
+     },
+     "force": {
+      "anyOf": [
+       {
+        "$ref": "#/$defs/Force"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null
+     },
+     "torque": {
+      "anyOf": [
+       {
+        "$ref": "#/$defs/Torque"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null
+     },
+     "stroke": {
+      "anyOf": [
+       {
+        "$ref": "#/$defs/Stroke"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null
+     },
+     "curve": {
+      "default": [],
+      "items": {
+       "$ref": "#/$defs/Knot"
+      },
+      "maxItems": 101,
+      "title": "Curve",
+      "type": "array"
+     }
+    },
+    "required": [
+     "ids",
+     "kind",
+     "name",
+     "start_s",
+     "end_s"
+    ],
+    "title": "Motion",
+    "type": "object"
+   },
+   "Oscillation": {
+    "additionalProperties": false,
+    "properties": {
+     "amplitude": {
+      "description": "平移 m 或旋转 rad",
+      "exclusiveMinimum": 0,
+      "title": "Amplitude",
+      "type": "number"
+     },
+     "frequency_hz": {
+      "exclusiveMinimum": 0,
+      "title": "Frequency Hz",
+      "type": "number"
+     },
+     "phase_deg": {
+      "default": 0,
+      "maximum": 360,
+      "minimum": -360,
+      "title": "Phase Deg",
+      "type": "number"
+     }
+    },
+    "required": [
+     "amplitude",
+     "frequency_hz"
+    ],
+    "title": "Oscillation",
+    "type": "object"
+   },
+   "Packing": {
+    "additionalProperties": false,
+    "properties": {
+     "geometry": {
+      "title": "Geometry",
+      "type": "string"
+     },
+     "start_s": {
+      "minimum": 0,
+      "title": "Start S",
+      "type": "number"
+     },
+     "solid_fraction": {
+      "exclusiveMaximum": 1,
+      "exclusiveMinimum": 0,
+      "title": "Solid Fraction",
+      "type": "number"
+     },
+     "material_pct": {
+      "additionalProperties": {
+       "exclusiveMinimum": 0,
+       "type": "number"
+      },
+      "title": "Material Pct",
+      "type": "object"
+     },
+     "iterations": {
+      "anyOf": [
+       {
+        "maximum": 1000000,
+        "minimum": 1,
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Iterations"
+     }
+    },
+    "required": [
+     "geometry",
+     "start_s",
+     "solid_fraction",
+     "material_pct"
+    ],
+    "title": "Packing",
+    "type": "object"
+   },
+   "Particle": {
+    "additionalProperties": false,
+    "properties": {
+     "name": {
+      "pattern": "^[A-Za-z][A-Za-z0-9_]{0,47}$",
+      "title": "Name",
+      "type": "string"
+     },
+     "material": {
+      "title": "Material",
+      "type": "string"
+     },
+     "shape": {
+      "enum": [
+       "multisphere",
+       "spherocylinder",
+       "cuboid",
+       "custom"
+      ],
+      "title": "Shape",
+      "type": "string"
+     },
+     "spheres": {
+      "default": [],
+      "items": {
+       "$ref": "#/$defs/Ball"
+      },
+      "maxItems": 100,
+      "title": "Spheres",
+      "type": "array"
+     },
+     "radius_m": {
+      "anyOf": [
+       {
+        "exclusiveMinimum": 0,
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Radius M"
+     },
+     "contact_m": {
+      "anyOf": [
+       {
+        "exclusiveMinimum": 0,
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Contact M"
+     },
+     "length_m": {
+      "anyOf": [
+       {
+        "exclusiveMinimum": 0,
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Length M"
+     },
+     "size_m": {
+      "anyOf": [
+       {
+        "items": {
+         "type": "number"
+        },
+        "maxItems": 3,
+        "minItems": 3,
+        "type": "array"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Size M"
+     },
+     "vertices_m": {
+      "default": [],
+      "items": {
+       "items": {
+        "type": "number"
+       },
+       "maxItems": 3,
+       "minItems": 3,
+       "type": "array"
+      },
+      "maxItems": 5000,
+      "title": "Vertices M",
+      "type": "array"
+     },
+     "triangles": {
+      "default": [],
+      "items": {
+       "items": {
+        "type": "integer"
+       },
+       "type": "array"
+      },
+      "maxItems": 10000,
+      "title": "Triangles",
+      "type": "array"
+     }
+    },
+    "required": [
+     "name",
+     "material",
+     "shape"
+    ],
+    "title": "Particle",
+    "type": "object"
+   },
+   "Placement": {
+    "additionalProperties": false,
+    "properties": {
+     "ids": {
+      "items": {
+       "type": "integer"
+      },
+      "maxItems": 500,
+      "minItems": 1,
+      "title": "Ids",
+      "type": "array"
+     },
+     "axis": {
+      "default": [
+       0.0,
+       0.0,
+       1.0
+      ],
+      "items": {
+       "type": "number"
+      },
+      "maxItems": 3,
+      "minItems": 3,
+      "title": "Axis",
+      "type": "array"
+     },
+     "angle_deg": {
+      "default": 0.0,
+      "title": "Angle Deg",
+      "type": "number"
+     },
+     "pivot_m": {
+      "default": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "items": {
+       "type": "number"
+      },
+      "maxItems": 3,
+      "minItems": 3,
+      "title": "Pivot M",
+      "type": "array"
+     },
+     "translate_m": {
+      "default": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "items": {
+       "type": "number"
+      },
+      "maxItems": 3,
+      "minItems": 3,
+      "title": "Translate M",
+      "type": "array"
+     }
+    },
+    "required": [
+     "ids"
+    ],
+    "title": "Placement",
+    "type": "object"
+   },
+   "Property": {
+    "additionalProperties": false,
+    "properties": {
+     "scope": {
+      "enum": [
+       "particle",
+       "geometry",
+       "simulation",
+       "contact"
+      ],
+      "title": "Scope",
+      "type": "string"
+     },
+     "name": {
+      "pattern": "^[A-Za-z][A-Za-z0-9_]{0,47}$",
+      "title": "Name",
+      "type": "string"
+     },
+     "initial": {
+      "items": {
+       "type": "number"
+      },
+      "maxItems": 32,
+      "minItems": 1,
+      "title": "Initial",
+      "type": "array"
+     },
+     "unit": {
+      "description": "方案内记录的单位，不会写成原生单位",
+      "maxLength": 50,
+      "minLength": 1,
+      "title": "Unit",
+      "type": "string"
+     }
+    },
+    "required": [
+     "scope",
+     "name",
+     "initial",
+     "unit"
+    ],
+    "title": "Property",
+    "type": "object"
+   },
+   "Recipe": {
+    "additionalProperties": false,
+    "properties": {
+     "geometry_copies": {
+      "default": [],
+      "items": {
+       "$ref": "#/$defs/MeshCopy"
+      },
+      "maxItems": 100,
+      "title": "Geometry Copies",
+      "type": "array"
+     },
+     "provenance": {
+      "maxLength": 256,
+      "minLength": 1,
+      "title": "Provenance",
+      "type": "string"
+     },
+     "base": {
+      "anyOf": [
+       {
+        "$ref": "#/$defs/Setup"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null
+     },
+     "particles": {
+      "default": [],
+      "items": {
+       "$ref": "#/$defs/Particle"
+      },
+      "title": "Particles",
+      "type": "array"
+     },
+     "distributions": {
+      "default": [],
+      "items": {
+       "$ref": "#/$defs/Distribution"
+      },
+      "title": "Distributions",
+      "type": "array"
+     },
+     "boxes": {
+      "default": [],
+      "items": {
+       "$ref": "#/$defs/Box"
+      },
+      "title": "Boxes",
+      "type": "array"
+     },
+     "inlets": {
+      "default": [],
+      "items": {
+       "$ref": "#/$defs/Inlet"
+      },
+      "title": "Inlets",
+      "type": "array"
+     },
+     "factories": {
+      "default": [],
+      "items": {
+       "$ref": "#/$defs/Factory"
+      },
+      "title": "Factories",
+      "type": "array"
+     },
+     "packing": {
+      "default": [],
+      "items": {
+       "$ref": "#/$defs/Packing"
+      },
+      "title": "Packing",
+      "type": "array"
+     },
+     "motions": {
+      "default": [],
+      "items": {
+       "$ref": "#/$defs/Motion"
+      },
+      "title": "Motions",
+      "type": "array"
+     },
+     "placements": {
+      "default": [],
+      "items": {
+       "$ref": "#/$defs/Placement"
+      },
+      "title": "Placements",
+      "type": "array"
+     },
+     "motion_edits": {
+      "default": [],
+      "items": {
+       "$ref": "#/$defs/Edit"
+      },
+      "title": "Motion Edits",
+      "type": "array"
+     },
+     "periodic": {
+      "additionalProperties": {
+       "type": "boolean"
+      },
+      "default": {},
+      "propertyNames": {
+       "enum": [
+        "x",
+        "y",
+        "z"
+       ]
+      },
+      "title": "Periodic",
+      "type": "object"
+     },
+     "instances": {
+      "default": [],
+      "items": {
+       "$ref": "#/$defs/Instances"
+      },
+      "title": "Instances",
+      "type": "array"
+     },
+     "custom": {
+      "default": [],
+      "items": {
+       "$ref": "#/$defs/Property"
+      },
+      "title": "Custom",
+      "type": "array"
+     },
+     "chains": {
+      "additionalProperties": {
+       "items": {
+        "$ref": "#/$defs/Model"
+       },
+       "type": "array"
+      },
+      "default": {},
+      "propertyNames": {
+       "enum": [
+        "SurfaceSurface",
+        "SurfaceGeometry",
+        "ExternalForces"
+       ]
+      },
+      "title": "Chains",
+      "type": "object"
+     },
+     "goals": {
+      "default": [],
+      "items": {
+       "type": "string"
+      },
+      "title": "Goals",
+      "type": "array"
+     },
+     "engine": {
+      "anyOf": [
+       {
+        "enum": [
+         "CPU",
+         "CUDA"
+        ],
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Engine"
+     }
+    },
+    "required": [
+     "provenance"
+    ],
+    "title": "Recipe",
+    "type": "object"
+   },
+   "Rolling": {
+    "additionalProperties": false,
+    "properties": {
+     "stiffness": {
+      "exclusiveMinimum": 0,
+      "title": "Stiffness",
+      "type": "number"
+     },
+     "damping_ratio": {
+      "minimum": 0,
+      "title": "Damping Ratio",
+      "type": "number"
+     },
+     "tangent_only": {
+      "title": "Tangent Only",
+      "type": "boolean"
+     },
+     "undamped_only": {
+      "title": "Undamped Only",
+      "type": "boolean"
+     }
+    },
+    "required": [
+     "stiffness",
+     "damping_ratio",
+     "tangent_only",
+     "undamped_only"
+    ],
+    "title": "Rolling",
+    "type": "object"
+   },
+   "Rotation": {
+    "additionalProperties": false,
+    "properties": {
+     "ids": {
+      "items": {
+       "type": "integer"
+      },
+      "maxItems": 500,
+      "minItems": 1,
+      "title": "Ids",
+      "type": "array"
+     },
+     "existing": {
+      "default": "",
+      "title": "Existing",
+      "type": "string"
+     },
+     "start_m": {
+      "items": {
+       "type": "number"
+      },
+      "maxItems": 3,
+      "minItems": 3,
+      "title": "Start M",
+      "type": "array"
+     },
+     "end_m": {
+      "items": {
+       "type": "number"
+      },
+      "maxItems": 3,
+      "minItems": 3,
+      "title": "End M",
+      "type": "array"
+     },
+     "rpm": {
+      "title": "Rpm",
+      "type": "number"
+     },
+     "start_s": {
+      "default": 0,
+      "minimum": 0,
+      "title": "Start S",
+      "type": "number"
+     },
+     "end_s": {
+      "exclusiveMinimum": 0,
+      "title": "End S",
+      "type": "number"
+     }
+    },
+    "required": [
+     "ids",
+     "start_m",
+     "end_m",
+     "rpm",
+     "end_s"
+    ],
+    "title": "Rotation",
+    "type": "object"
+   },
+   "Setup": {
+    "additionalProperties": false,
+    "properties": {
+     "materials": {
+      "default": [],
+      "items": {
+       "$ref": "#/$defs/Material"
+      },
+      "title": "Materials",
+      "type": "array"
+     },
+     "contacts": {
+      "default": [],
+      "items": {
+       "$ref": "#/$defs/Contact"
+      },
+      "title": "Contacts",
+      "type": "array"
+     },
+     "assignments": {
+      "default": [],
+      "items": {
+       "$ref": "#/$defs/Assignment"
+      },
+      "title": "Assignments",
+      "type": "array"
+     },
+     "spheres": {
+      "default": [],
+      "items": {
+       "$ref": "#/$defs/Sphere"
+      },
+      "title": "Spheres",
+      "type": "array"
+     },
+     "feeds": {
+      "default": [],
+      "items": {
+       "$ref": "#/$defs/Feed"
+      },
+      "title": "Feeds",
+      "type": "array"
+     },
+     "rotations": {
+      "default": [],
+      "items": {
+       "$ref": "#/$defs/Rotation"
+      },
+      "title": "Rotations",
+      "type": "array"
+     },
+     "domain_m": {
+      "anyOf": [
+       {
+        "items": {
+         "items": {
+          "type": "number"
+         },
+         "maxItems": 3,
+         "minItems": 3,
+         "type": "array"
+        },
+        "maxItems": 2,
+        "minItems": 2,
+        "type": "array"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Domain M"
+     },
+     "gravity": {
+      "anyOf": [
+       {
+        "items": {
+         "type": "number"
+        },
+        "maxItems": 3,
+        "minItems": 3,
+        "type": "array"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Gravity"
+     }
+    },
+    "title": "Setup",
+    "type": "object"
+   },
+   "Sphere": {
+    "additionalProperties": false,
+    "properties": {
+     "name": {
+      "pattern": "^[A-Za-z][A-Za-z0-9_]{0,47}$",
+      "title": "Name",
+      "type": "string"
+     },
+     "material": {
+      "pattern": "^[A-Za-z][A-Za-z0-9_]{0,47}$",
+      "title": "Material",
+      "type": "string"
+     },
+     "radius_m": {
+      "exclusiveMinimum": 0,
+      "title": "Radius M",
+      "type": "number"
+     }
+    },
+    "required": [
+     "name",
+     "material",
+     "radius_m"
+    ],
+    "title": "Sphere",
+    "type": "object"
+   },
+   "Stroke": {
+    "additionalProperties": false,
+    "properties": {
+     "travel": {
+      "description": "有符号的目标行程 m 或转角 rad",
+      "title": "Travel",
+      "type": "number"
+     },
+     "max_rate": {
+      "description": "速度绝对上限 m/s 或 rad/s",
+      "exclusiveMinimum": 0,
+      "title": "Max Rate",
+      "type": "number"
+     },
+     "max_acceleration": {
+      "description": "加速度绝对上限 m/s² 或 rad/s²",
+      "exclusiveMinimum": 0,
+      "title": "Max Acceleration",
+      "type": "number"
+     }
+    },
+    "required": [
+     "travel",
+     "max_rate",
+     "max_acceleration"
+    ],
+    "title": "Stroke",
+    "type": "object"
+   },
+   "Torque": {
+    "additionalProperties": false,
+    "properties": {
+     "equations_Nm": {
+      "items": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "number"
+        }
+       ]
+      },
+      "maxItems": 3,
+      "minItems": 3,
+      "title": "Equations Nm",
+      "type": "array"
+     },
+     "initial_rad_s": {
+      "items": {
+       "type": "number"
+      },
+      "maxItems": 3,
+      "minItems": 3,
+      "title": "Initial Rad S",
+      "type": "array"
+     },
+     "constrained": {
+      "default": true,
+      "title": "Constrained",
+      "type": "boolean"
+     },
+     "damping_per_s": {
+      "default": 0,
+      "minimum": 0,
+      "title": "Damping Per S",
+      "type": "number"
+     },
+     "limits_rad": {
+      "anyOf": [
+       {
+        "items": {
+         "type": "number"
+        },
+        "maxItems": 2,
+        "minItems": 2,
+        "type": "array"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Limits Rad"
+     },
+     "speed_cap_rad_s": {
+      "anyOf": [
+       {
+        "exclusiveMinimum": 0,
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Speed Cap Rad S"
+     },
+     "gravity": {
+      "default": false,
+      "title": "Gravity",
+      "type": "boolean"
+     }
+    },
+    "required": [
+     "equations_Nm",
+     "initial_rad_s"
+    ],
+    "title": "Torque",
+    "type": "object"
+   }
+  },
+  "properties": {
+   "path": {
+    "title": "Path",
+    "type": "string"
+   },
+   "spec": {
+    "$ref": "#/$defs/Recipe"
+   }
+  },
+  "required": [
+   "path",
+   "spec"
+  ],
+  "title": "edem_plan_recipeArguments",
+  "type": "object"
+ },
+ "edem_apply_recipe": {
+  "properties": {
+   "plan_id": {
+    "title": "Plan Id",
+    "type": "string"
+   }
+  },
+  "required": [
+   "plan_id"
+  ],
+  "title": "edem_apply_recipeArguments",
+  "type": "object"
+ },
+ "edem_query": {
+  "$defs": {
+   "Cylinder": {
+    "additionalProperties": false,
+    "properties": {
+     "start_m": {
+      "items": {
+       "type": "number"
+      },
+      "maxItems": 3,
+      "minItems": 3,
+      "title": "Start M",
+      "type": "array"
+     },
+     "end_m": {
+      "items": {
+       "type": "number"
+      },
+      "maxItems": 3,
+      "minItems": 3,
+      "title": "End M",
+      "type": "array"
+     },
+     "radius_m": {
+      "exclusiveMinimum": 0,
+      "title": "Radius M",
+      "type": "number"
+     }
+    },
+    "required": [
+     "start_m",
+     "end_m",
+     "radius_m"
+    ],
+    "title": "Cylinder",
+    "type": "object"
+   },
+   "Query": {
+    "additionalProperties": false,
+    "properties": {
+     "kind": {
+      "default": "particle",
+      "enum": [
+       "particle",
+       "geometry",
+       "load",
+       "contact",
+       "collision",
+       "bond"
+      ],
+      "title": "Kind",
+      "type": "string"
+     },
+     "scope": {
+      "default": "surfSurf",
+      "enum": [
+       "surfSurf",
+       "surfGeom"
+      ],
+      "title": "Scope",
+      "type": "string"
+     },
+     "names": {
+      "default": [],
+      "items": {
+       "type": "string"
+      },
+      "title": "Names",
+      "type": "array"
+     },
+     "material": {
+      "default": "",
+      "title": "Material",
+      "type": "string"
+     },
+     "ids": {
+      "default": [],
+      "items": {
+       "type": "integer"
+      },
+      "maxItems": 10000,
+      "title": "Ids",
+      "type": "array"
+     },
+     "columns": {
+      "default": [],
+      "items": {
+       "type": "string"
+      },
+      "title": "Columns",
+      "type": "array"
+     },
+     "frame": {
+      "anyOf": [
+       {
+        "minimum": 0,
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Frame"
+     },
+     "nearest_s": {
+      "anyOf": [
+       {
+        "minimum": 0,
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Nearest S"
+     },
+     "start_s": {
+      "default": 0,
+      "minimum": 0,
+      "title": "Start S",
+      "type": "number"
+     },
+     "end_s": {
+      "anyOf": [
+       {
+        "minimum": 0,
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "End S"
+     },
+     "stride": {
+      "default": 1,
+      "minimum": 1,
+      "title": "Stride",
+      "type": "integer"
+     },
+     "box_m": {
+      "anyOf": [
+       {
+        "items": {
+         "items": {
+          "type": "number"
+         },
+         "maxItems": 3,
+         "minItems": 3,
+         "type": "array"
+        },
+        "maxItems": 2,
+        "minItems": 2,
+        "type": "array"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Box M"
+     },
+     "cylinder": {
+      "anyOf": [
+       {
+        "$ref": "#/$defs/Cylinder"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null
+     }
+    },
+    "title": "Query",
+    "type": "object"
+   }
+  },
+  "properties": {
+   "path": {
+    "title": "Path",
+    "type": "string"
+   },
+   "query": {
+    "$ref": "#/$defs/Query"
+   },
+   "offset": {
+    "default": 0,
+    "title": "Offset",
+    "type": "integer"
+   },
+   "limit": {
+    "default": 10,
+    "title": "Limit",
+    "type": "integer"
+   }
+  },
+  "required": [
+   "path",
+   "query"
+  ],
+  "title": "edem_queryArguments",
+  "type": "object"
+ },
+ "edem_continuum": {
+  "properties": {
+   "path": {
+    "title": "Path",
+    "type": "string"
+   },
+   "item": {
+    "default": "",
+    "title": "Item",
+    "type": "string"
+   },
+   "mesh": {
+    "default": "",
+    "title": "Mesh",
+    "type": "string"
+   },
+   "attribute": {
+    "default": "",
+    "title": "Attribute",
+    "type": "string"
+   }
+  },
+  "required": [
+   "path"
+  ],
+  "title": "edem_continuumArguments",
+  "type": "object"
+ },
+ "edem_shaft_load": {
+  "properties": {
+   "path": {
+    "title": "Path",
+    "type": "string"
+   },
+   "geometries": {
+    "items": {
+     "type": "string"
+    },
+    "title": "Geometries",
+    "type": "array"
+   },
+   "axis": {
+    "items": {
+     "type": "number"
+    },
+    "maxItems": 3,
+    "minItems": 3,
+    "title": "Axis",
+    "type": "array"
+   },
+   "point_m": {
+    "items": {
+     "type": "number"
+    },
+    "maxItems": 3,
+    "minItems": 3,
+    "title": "Point M",
+    "type": "array"
+   },
+   "start_s": {
+    "default": 0,
+    "title": "Start S",
+    "type": "number"
+   },
+   "end_s": {
+    "anyOf": [
+     {
+      "type": "number"
+     },
+     {
+      "type": "null"
+     }
+    ],
+    "default": null,
+    "title": "End S"
+   },
+   "rpm": {
+    "anyOf": [
+     {
+      "type": "number"
+     },
+     {
+      "type": "null"
+     }
+    ],
+    "default": null,
+    "title": "Rpm"
+   }
+  },
+  "required": [
+   "path",
+   "geometries",
+   "axis",
+   "point_m"
+  ],
+  "title": "edem_shaft_loadArguments",
+  "type": "object"
+ },
+ "edem_particle_fate": {
+  "properties": {
+   "path": {
+    "title": "Path",
+    "type": "string"
+   },
+   "axis": {
+    "items": {
+     "type": "number"
+    },
+    "maxItems": 3,
+    "minItems": 3,
+    "title": "Axis",
+    "type": "array"
+   },
+   "point_m": {
+    "items": {
+     "type": "number"
+    },
+    "maxItems": 3,
+    "minItems": 3,
+    "title": "Point M",
+    "type": "array"
+   },
+   "start_s": {
+    "default": 0,
+    "title": "Start S",
+    "type": "number"
+   },
+   "end_s": {
+    "anyOf": [
+     {
+      "type": "number"
+     },
+     {
+      "type": "null"
+     }
+    ],
+    "default": null,
+    "title": "End S"
+   },
+   "particle": {
+    "default": "",
+    "title": "Particle",
+    "type": "string"
+   },
+   "radius_m": {
+    "anyOf": [
+     {
+      "type": "number"
+     },
+     {
+      "type": "null"
+     }
+    ],
+    "default": null,
+    "title": "Radius M"
+   },
+   "blockage_s": {
+    "anyOf": [
+     {
+      "type": "number"
+     },
+     {
+      "type": "null"
+     }
+    ],
+    "default": null,
+    "title": "Blockage S"
+   }
+  },
+  "required": [
+   "path",
+   "axis",
+   "point_m"
+  ],
+  "title": "edem_particle_fateArguments",
+  "type": "object"
+ },
+ "edem_mixing_3d": {
+  "properties": {
+   "path": {
+    "title": "Path",
+    "type": "string"
+   },
+   "component": {
+    "title": "Component",
+    "type": "string"
+   },
+   "box_m": {
+    "items": {
+     "items": {
+      "type": "number"
+     },
+     "maxItems": 3,
+     "minItems": 3,
+     "type": "array"
+    },
+    "maxItems": 2,
+    "minItems": 2,
+    "title": "Box M",
+    "type": "array"
+   },
+   "grid": {
+    "items": {
+     "type": "integer"
+    },
+    "title": "Grid",
+    "type": "array"
+   },
+   "weight": {
+    "default": "number",
+    "enum": [
+     "mass",
+     "number"
+    ],
+    "title": "Weight",
+    "type": "string"
+   },
+   "min_count": {
+    "default": 2,
+    "title": "Min Count",
+    "type": "integer"
+   },
+   "max_cv": {
+    "anyOf": [
+     {
+      "type": "number"
+     },
+     {
+      "type": "null"
+     }
+    ],
+    "default": null,
+    "title": "Max Cv"
+   },
+   "hold_s": {
+    "default": 0,
+    "title": "Hold S",
+    "type": "number"
+   },
+   "slow_m_s": {
+    "anyOf": [
+     {
+      "type": "number"
+     },
+     {
+      "type": "null"
+     }
+    ],
+    "default": null,
+    "title": "Slow M S"
+   }
+  },
+  "required": [
+   "path",
+   "component",
+   "box_m",
+   "grid"
+  ],
+  "title": "edem_mixing_3dArguments",
+  "type": "object"
+ },
+ "edem_preflight": {
+  "$defs": {
+   "Request": {
+    "additionalProperties": false,
+    "properties": {
+     "engine": {
+      "enum": [
+       "CPU",
+       "CUDA"
+      ],
+      "title": "Engine",
+      "type": "string"
+     },
+     "goals": {
+      "default": [],
+      "items": {
+       "type": "string"
+      },
+      "title": "Goals",
+      "type": "array"
+     },
+     "shapes": {
+      "default": [],
+      "items": {
+       "enum": [
+        "multisphere",
+        "spherocylinder",
+        "polyhedral"
+       ],
+       "type": "string"
+      },
+      "title": "Shapes",
+      "type": "array"
+     },
+     "models": {
+      "default": [],
+      "items": {
+       "type": "string"
+      },
+      "title": "Models",
+      "type": "array"
+     },
+     "devices": {
+      "default": [],
+      "items": {
+       "type": "integer"
+      },
+      "title": "Devices",
+      "type": "array"
+     },
+     "saved_fields": {
+      "default": [],
+      "items": {
+       "type": "string"
+      },
+      "title": "Saved Fields",
+      "type": "array"
+     },
+     "dynamic_domain": {
+      "default": false,
+      "title": "Dynamic Domain",
+      "type": "boolean"
+     },
+     "linear_periodic": {
+      "default": false,
+      "title": "Linear Periodic",
+      "type": "boolean"
+     },
+     "cylindrical_deg": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Cylindrical Deg"
+     },
+     "rotational": {
+      "default": false,
+      "title": "Rotational",
+      "type": "boolean"
+     },
+     "periodic_geometry": {
+      "default": false,
+      "title": "Periodic Geometry",
+      "type": "boolean"
+     },
+     "auto_grid": {
+      "default": false,
+      "title": "Auto Grid",
+      "type": "boolean"
+     },
+     "plugin_factory": {
+      "default": false,
+      "title": "Plugin Factory",
+      "type": "boolean"
+     },
+     "coupling": {
+      "default": false,
+      "title": "Coupling",
+      "type": "boolean"
+     },
+     "integrator": {
+      "default": "Euler",
+      "enum": [
+       "Euler",
+       "Verlet"
+      ],
+      "title": "Integrator",
+      "type": "string"
+     },
+     "contact_radius_verified": {
+      "default": false,
+      "title": "Contact Radius Verified",
+      "type": "boolean"
+     },
+     "bond_time_s": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Bond Time S"
+     },
+     "fragments": {
+      "default": false,
+      "title": "Fragments",
+      "type": "boolean"
+     },
+     "experimental": {
+      "default": false,
+      "title": "Experimental",
+      "type": "boolean"
+     },
+     "total_time_s": {
+      "anyOf": [
+       {
+        "exclusiveMinimum": 0,
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Total Time S"
+     },
+     "interval_s": {
+      "anyOf": [
+       {
+        "exclusiveMinimum": 0,
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Interval S"
+     },
+     "step_s": {
+      "anyOf": [
+       {
+        "exclusiveMinimum": 0,
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Step S"
+     },
+     "bytes_per_frame": {
+      "anyOf": [
+       {
+        "exclusiveMinimum": 0,
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Bytes Per Frame"
+     },
+     "seconds_per_step": {
+      "anyOf": [
+       {
+        "exclusiveMinimum": 0,
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Seconds Per Step"
+     }
+    },
+    "required": [
+     "engine"
+    ],
+    "title": "Request",
+    "type": "object"
+   }
+  },
+  "properties": {
+   "request": {
+    "$ref": "#/$defs/Request"
+   },
+   "path": {
+    "default": "",
+    "title": "Path",
+    "type": "string"
+   }
+  },
+  "required": [
+   "request"
+  ],
+  "title": "edem_preflightArguments",
+  "type": "object"
+ },
+ "edem_sieve": {
+  "properties": {
+   "particle": {
+    "title": "Particle",
+    "type": "string"
+   },
+   "csv_text": {
+    "title": "Csv Text",
+    "type": "string"
+   },
+   "unit": {
+    "enum": [
+     "m",
+     "mm",
+     "μm",
+     "um"
+    ],
+    "title": "Unit",
+    "type": "string"
+   },
+   "reference_diameter": {
+    "title": "Reference Diameter",
+    "type": "number"
+   },
+   "cumulative": {
+    "default": true,
+    "title": "Cumulative",
+    "type": "boolean"
+   },
+   "basis": {
+    "default": "radius",
+    "enum": [
+     "radius",
+     "volume"
+    ],
+    "title": "Basis",
+    "type": "string"
+   }
+  },
+  "required": [
+   "particle",
+   "csv_text",
+   "unit",
+   "reference_diameter"
+  ],
+  "title": "edem_sieveArguments",
+  "type": "object"
+ },
+ "edem_convert": {
+  "properties": {
+   "values": {
+    "items": {
+     "type": "number"
+    },
+    "title": "Values",
+    "type": "array"
+   },
+   "unit": {
+    "title": "Unit",
+    "type": "string"
+   },
+   "quantity": {
+    "enum": [
+     "length",
+     "angular_speed",
+     "mass_rate",
+     "pressure",
+     "density"
+    ],
+    "title": "Quantity",
+    "type": "string"
+   }
+  },
+  "required": [
+   "values",
+   "unit",
+   "quantity"
+  ],
+  "title": "edem_convertArguments",
+  "type": "object"
+ },
+ "edem_clearance": {
+  "properties": {
+   "path": {
+    "title": "Path",
+    "type": "string"
+   },
+   "moving": {
+    "items": {
+     "type": "integer"
+    },
+    "title": "Moving",
+    "type": "array"
+   },
+   "fixed": {
+    "items": {
+     "type": "integer"
+    },
+    "title": "Fixed",
+    "type": "array"
+   },
+   "axis": {
+    "items": {
+     "type": "number"
+    },
+    "maxItems": 3,
+    "minItems": 3,
+    "title": "Axis",
+    "type": "array"
+   },
+   "point_m": {
+    "items": {
+     "type": "number"
+    },
+    "maxItems": 3,
+    "minItems": 3,
+    "title": "Point M",
+    "type": "array"
+   },
+   "samples": {
+    "default": 36,
+    "title": "Samples",
+    "type": "integer"
+   }
+  },
+  "required": [
+   "path",
+   "moving",
+   "fixed",
+   "axis",
+   "point_m"
+  ],
+  "title": "edem_clearanceArguments",
+  "type": "object"
+ },
+ "edem_size_distribution": {
+  "properties": {
+   "particle": {
+    "title": "Particle",
+    "type": "string"
+   },
+   "law": {
+    "enum": [
+     "fixed",
+     "uniform",
+     "normal",
+     "lognormal"
+    ],
+    "title": "Law",
+    "type": "string"
+   },
+   "unit": {
+    "enum": [
+     "m",
+     "mm",
+     "μm",
+     "um"
+    ],
+    "title": "Unit",
+    "type": "string"
+   },
+   "reference_diameter": {
+    "title": "Reference Diameter",
+    "type": "number"
+   },
+   "lower": {
+    "title": "Lower",
+    "type": "number"
+   },
+   "upper": {
+    "title": "Upper",
+    "type": "number"
+   },
+   "center": {
+    "anyOf": [
+     {
+      "type": "number"
+     },
+     {
+      "type": "null"
+     }
+    ],
+    "default": null,
+    "title": "Center"
+   },
+   "spread": {
+    "anyOf": [
+     {
+      "type": "number"
+     },
+     {
+      "type": "null"
+     }
+    ],
+    "default": null,
+    "title": "Spread"
+   },
+   "bins": {
+    "default": 16,
+    "title": "Bins",
+    "type": "integer"
+   },
+   "basis": {
+    "default": "radius",
+    "enum": [
+     "radius",
+     "volume"
+    ],
+    "title": "Basis",
+    "type": "string"
+   }
+  },
+  "required": [
+   "particle",
+   "law",
+   "unit",
+   "reference_diameter",
+   "lower",
+   "upper"
+  ],
+  "title": "edem_size_distributionArguments",
+  "type": "object"
+ },
+ "edem_repose": {
+  "properties": {
+   "path": {
+    "title": "Path",
+    "type": "string"
+   },
+   "box_m": {
+    "items": {
+     "items": {
+      "type": "number"
+     },
+     "maxItems": 3,
+     "minItems": 3,
+     "type": "array"
+    },
+    "maxItems": 2,
+    "minItems": 2,
+    "title": "Box M",
+    "type": "array"
+   },
+   "start_s": {
+    "title": "Start S",
+    "type": "number"
+   },
+   "end_s": {
+    "title": "End S",
+    "type": "number"
+   },
+   "speed_limit_m_s": {
+    "title": "Speed Limit M S",
+    "type": "number"
+   },
+   "angle_range_deg": {
+    "title": "Angle Range Deg",
+    "type": "number"
+   },
+   "horizontal": {
+    "default": "X",
+    "enum": [
+     "X",
+     "Y",
+     "Z"
+    ],
+    "title": "Horizontal",
+    "type": "string"
+   },
+   "vertical": {
+    "default": "Z",
+    "enum": [
+     "X",
+     "Y",
+     "Z"
+    ],
+    "title": "Vertical",
+    "type": "string"
+   },
+   "bins": {
+    "default": 24,
+    "title": "Bins",
+    "type": "integer"
+   }
+  },
+  "required": [
+   "path",
+   "box_m",
+   "start_s",
+   "end_s",
+   "speed_limit_m_s",
+   "angle_range_deg"
+  ],
+  "title": "edem_reposeArguments",
+  "type": "object"
+ },
+ "edem_multi_score": {
+  "$defs": {
+   "Candidate": {
+    "additionalProperties": false,
+    "properties": {
+     "label": {
+      "minLength": 1,
+      "title": "Label",
+      "type": "string"
+     },
+     "parameters": {
+      "additionalProperties": {
+       "type": "number"
+      },
+      "title": "Parameters",
+      "type": "object"
+     },
+     "seed": {
+      "title": "Seed",
+      "type": "integer"
+     },
+     "model_version": {
+      "minLength": 1,
+      "title": "Model Version",
+      "type": "string"
+     },
+     "predictions": {
+      "additionalProperties": {
+       "type": "number"
+      },
+      "title": "Predictions",
+      "type": "object"
+     },
+     "failure": {
+      "default": "",
+      "title": "Failure",
+      "type": "string"
+     }
+    },
+    "required": [
+     "label",
+     "parameters",
+     "seed",
+     "model_version",
+     "predictions"
+    ],
+    "title": "Candidate",
+    "type": "object"
+   },
+   "Observation": {
+    "additionalProperties": false,
+    "properties": {
+     "case": {
+      "minLength": 1,
+      "title": "Case",
+      "type": "string"
+     },
+     "metric": {
+      "minLength": 1,
+      "title": "Metric",
+      "type": "string"
+     },
+     "unit": {
+      "minLength": 1,
+      "title": "Unit",
+      "type": "string"
+     },
+     "source": {
+      "minLength": 1,
+      "title": "Source",
+      "type": "string"
+     },
+     "repeats": {
+      "items": {
+       "type": "number"
+      },
+      "minItems": 1,
+      "title": "Repeats",
+      "type": "array"
+     },
+     "uncertainty": {
+      "minimum": 0,
+      "title": "Uncertainty",
+      "type": "number"
+     },
+     "tolerance": {
+      "exclusiveMinimum": 0,
+      "title": "Tolerance",
+      "type": "number"
+     },
+     "weight": {
+      "default": 1,
+      "exclusiveMinimum": 0,
+      "title": "Weight",
+      "type": "number"
+     },
+     "validation": {
+      "default": false,
+      "title": "Validation",
+      "type": "boolean"
+     }
+    },
+    "required": [
+     "case",
+     "metric",
+     "unit",
+     "source",
+     "repeats",
+     "uncertainty",
+     "tolerance"
+    ],
+    "title": "Observation",
+    "type": "object"
+   }
+  },
+  "properties": {
+   "targets": {
+    "items": {
+     "$ref": "#/$defs/Observation"
+    },
+    "title": "Targets",
+    "type": "array"
+   },
+   "candidates": {
+    "items": {
+     "$ref": "#/$defs/Candidate"
+    },
+    "title": "Candidates",
+    "type": "array"
+   }
+  },
+  "required": [
+   "targets",
+   "candidates"
+  ],
+  "title": "edem_multi_scoreArguments",
+  "type": "object"
+ },
+ "edem_mbd_replay": {
+  "$defs": {
+   "Load": {
+    "additionalProperties": false,
+    "properties": {
+     "time_s": {
+      "minimum": 0,
+      "title": "Time S",
+      "type": "number"
+     },
+     "body": {
+      "minLength": 1,
+      "title": "Body",
+      "type": "string"
+     },
+     "point_m": {
+      "items": {
+       "type": "number"
+      },
+      "maxItems": 3,
+      "minItems": 3,
+      "title": "Point M",
+      "type": "array"
+     },
+     "force_N": {
+      "items": {
+       "type": "number"
+      },
+      "maxItems": 3,
+      "minItems": 3,
+      "title": "Force N",
+      "type": "array"
+     },
+     "moment_Nm": {
+      "items": {
+       "type": "number"
+      },
+      "maxItems": 3,
+      "minItems": 3,
+      "title": "Moment Nm",
+      "type": "array"
+     }
+    },
+    "required": [
+     "time_s",
+     "body",
+     "point_m",
+     "force_N",
+     "moment_Nm"
+    ],
+    "title": "Load",
+    "type": "object"
+   },
+   "Pose": {
+    "additionalProperties": false,
+    "properties": {
+     "time_s": {
+      "minimum": 0,
+      "title": "Time S",
+      "type": "number"
+     },
+     "center_m": {
+      "items": {
+       "type": "number"
+      },
+      "maxItems": 3,
+      "minItems": 3,
+      "title": "Center M",
+      "type": "array"
+     },
+     "quaternion": {
+      "items": {
+       "type": "number"
+      },
+      "maxItems": 4,
+      "minItems": 4,
+      "title": "Quaternion",
+      "type": "array"
+     }
+    },
+    "required": [
+     "time_s",
+     "center_m",
+     "quaternion"
+    ],
+    "title": "Pose",
+    "type": "object"
+   }
+  },
+  "properties": {
+   "loads": {
+    "items": {
+     "$ref": "#/$defs/Load"
+    },
+    "title": "Loads",
+    "type": "array"
+   },
+   "poses": {
+    "items": {
+     "$ref": "#/$defs/Pose"
+    },
+    "title": "Poses",
+    "type": "array"
+   },
+   "dem_step_s": {
+    "title": "Dem Step S",
+    "type": "number"
+   }
+  },
+  "required": [
+   "loads",
+   "poses",
+   "dem_step_s"
+  ],
+  "title": "edem_mbd_replayArguments",
+  "type": "object"
+ },
+ "edem_sdk_probe": {
+  "properties": {
+   "component": {
+    "enum": [
+     "contact",
+     "body",
+     "factory",
+     "cuda",
+     "coupling"
+    ],
+    "title": "Component",
+    "type": "string"
+   },
+   "compile_object": {
+    "default": false,
+    "title": "Compile Object",
+    "type": "boolean"
+   }
+  },
+  "required": [
+   "component"
+  ],
+  "title": "edem_sdk_probeArguments",
+  "type": "object"
+ },
+ "edem_saved_report_review": {
+  "properties": {
+   "report": {
+    "enum": [
+     "1.5",
+     "1.6"
+    ],
+    "title": "Report",
+    "type": "string"
+   }
+  },
+  "required": [
+   "report"
+  ],
+  "title": "edem_saved_report_reviewArguments",
+  "type": "object"
+ },
+ "edem_capabilities": {
+  "properties": {
+   "query": {
+    "default": "",
+    "title": "Query",
+    "type": "string"
+   },
+   "path": {
+    "default": "",
+    "title": "Path",
+    "type": "string"
+   },
+   "offset": {
+    "default": 0,
+    "title": "Offset",
+    "type": "integer"
+   },
+   "limit": {
+    "default": 15,
+    "title": "Limit",
+    "type": "integer"
+   }
+  },
+  "title": "edem_capabilitiesArguments",
+  "type": "object"
+ },
+ "edem_statistics": {
+  "$defs": {
+   "Cylinder": {
+    "additionalProperties": false,
+    "properties": {
+     "start_m": {
+      "items": {
+       "type": "number"
+      },
+      "maxItems": 3,
+      "minItems": 3,
+      "title": "Start M",
+      "type": "array"
+     },
+     "end_m": {
+      "items": {
+       "type": "number"
+      },
+      "maxItems": 3,
+      "minItems": 3,
+      "title": "End M",
+      "type": "array"
+     },
+     "radius_m": {
+      "exclusiveMinimum": 0,
+      "title": "Radius M",
+      "type": "number"
+     }
+    },
+    "required": [
+     "start_m",
+     "end_m",
+     "radius_m"
+    ],
+    "title": "Cylinder",
+    "type": "object"
+   },
+   "Query": {
+    "additionalProperties": false,
+    "properties": {
+     "kind": {
+      "default": "particle",
+      "enum": [
+       "particle",
+       "geometry",
+       "load",
+       "contact",
+       "collision",
+       "bond"
+      ],
+      "title": "Kind",
+      "type": "string"
+     },
+     "scope": {
+      "default": "surfSurf",
+      "enum": [
+       "surfSurf",
+       "surfGeom"
+      ],
+      "title": "Scope",
+      "type": "string"
+     },
+     "names": {
+      "default": [],
+      "items": {
+       "type": "string"
+      },
+      "title": "Names",
+      "type": "array"
+     },
+     "material": {
+      "default": "",
+      "title": "Material",
+      "type": "string"
+     },
+     "ids": {
+      "default": [],
+      "items": {
+       "type": "integer"
+      },
+      "maxItems": 10000,
+      "title": "Ids",
+      "type": "array"
+     },
+     "columns": {
+      "default": [],
+      "items": {
+       "type": "string"
+      },
+      "title": "Columns",
+      "type": "array"
+     },
+     "frame": {
+      "anyOf": [
+       {
+        "minimum": 0,
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Frame"
+     },
+     "nearest_s": {
+      "anyOf": [
+       {
+        "minimum": 0,
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Nearest S"
+     },
+     "start_s": {
+      "default": 0,
+      "minimum": 0,
+      "title": "Start S",
+      "type": "number"
+     },
+     "end_s": {
+      "anyOf": [
+       {
+        "minimum": 0,
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "End S"
+     },
+     "stride": {
+      "default": 1,
+      "minimum": 1,
+      "title": "Stride",
+      "type": "integer"
+     },
+     "box_m": {
+      "anyOf": [
+       {
+        "items": {
+         "items": {
+          "type": "number"
+         },
+         "maxItems": 3,
+         "minItems": 3,
+         "type": "array"
+        },
+        "maxItems": 2,
+        "minItems": 2,
+        "type": "array"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Box M"
+     },
+     "cylinder": {
+      "anyOf": [
+       {
+        "$ref": "#/$defs/Cylinder"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null
+     }
+    },
+    "title": "Query",
+    "type": "object"
+   }
+  },
+  "properties": {
+   "paths": {
+    "items": {
+     "type": "string"
+    },
+    "title": "Paths",
+    "type": "array"
+   },
+   "query": {
+    "$ref": "#/$defs/Query"
+   },
+   "field": {
+    "title": "Field",
+    "type": "string"
+   },
+   "component": {
+    "default": "scalar",
+    "enum": [
+     "scalar",
+     "X",
+     "Y",
+     "Z",
+     "norm"
+    ],
+    "title": "Component",
+    "type": "string"
+   },
+   "weight": {
+    "default": "equal",
+    "enum": [
+     "equal",
+     "mass",
+     "volume"
+    ],
+    "title": "Weight",
+    "type": "string"
+   },
+   "threshold": {
+    "anyOf": [
+     {
+      "type": "number"
+     },
+     {
+      "type": "null"
+     }
+    ],
+    "default": null,
+    "title": "Threshold"
+   }
+  },
+  "required": [
+   "paths",
+   "query",
+   "field"
+  ],
+  "title": "edem_statisticsArguments",
+  "type": "object"
+ },
+ "edem_contact_network": {
+  "properties": {
+   "path": {
+    "title": "Path",
+    "type": "string"
+   },
+   "frame": {
+    "title": "Frame",
+    "type": "integer"
+   },
+   "min_force_N": {
+    "default": 0,
+    "title": "Min Force N",
+    "type": "number"
+   }
+  },
+  "required": [
+   "path",
+   "frame"
+  ],
+  "title": "edem_contact_networkArguments",
+  "type": "object"
+ },
+ "edem_sensors": {
+  "$defs": {
+   "Cylinder": {
+    "additionalProperties": false,
+    "properties": {
+     "start_m": {
+      "items": {
+       "type": "number"
+      },
+      "maxItems": 3,
+      "minItems": 3,
+      "title": "Start M",
+      "type": "array"
+     },
+     "end_m": {
+      "items": {
+       "type": "number"
+      },
+      "maxItems": 3,
+      "minItems": 3,
+      "title": "End M",
+      "type": "array"
+     },
+     "radius_m": {
+      "exclusiveMinimum": 0,
+      "title": "Radius M",
+      "type": "number"
+     }
+    },
+    "required": [
+     "start_m",
+     "end_m",
+     "radius_m"
+    ],
+    "title": "Cylinder",
+    "type": "object"
+   },
+   "Region": {
+    "additionalProperties": false,
+    "properties": {
+     "name": {
+      "maxLength": 100,
+      "minLength": 1,
+      "title": "Name",
+      "type": "string"
+     },
+     "box_m": {
+      "anyOf": [
+       {
+        "items": {
+         "items": {
+          "type": "number"
+         },
+         "maxItems": 3,
+         "minItems": 3,
+         "type": "array"
+        },
+        "maxItems": 2,
+        "minItems": 2,
+        "type": "array"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Box M"
+     },
+     "cylinder": {
+      "anyOf": [
+       {
+        "$ref": "#/$defs/Cylinder"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null
+     },
+     "geometry_id": {
+      "anyOf": [
+       {
+        "minimum": 0,
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Geometry Id"
+     },
+     "direction": {
+      "default": "Z",
+      "enum": [
+       "X",
+       "Y",
+       "Z"
+      ],
+      "title": "Direction",
+      "type": "string"
+     }
+    },
+    "required": [
+     "name"
+    ],
+    "title": "Region",
+    "type": "object"
+   }
+  },
+  "properties": {
+   "path": {
+    "title": "Path",
+    "type": "string"
+   },
+   "regions": {
+    "items": {
+     "$ref": "#/$defs/Region"
+    },
+    "title": "Regions",
+    "type": "array"
+   },
+   "component": {
+    "default": "",
+    "title": "Component",
+    "type": "string"
+   },
+   "bins": {
+    "default": 10,
+    "title": "Bins",
+    "type": "integer"
+   },
+   "min_count": {
+    "default": 2,
+    "title": "Min Count",
+    "type": "integer"
+   },
+   "start_s": {
+    "default": 0,
+    "title": "Start S",
+    "type": "number"
+   },
+   "end_s": {
+    "anyOf": [
+     {
+      "type": "number"
+     },
+     {
+      "type": "null"
+     }
+    ],
+    "default": null,
+    "title": "End S"
+   },
+   "compare_bins": {
+    "anyOf": [
+     {
+      "items": {
+       "type": "integer"
+      },
+      "type": "array"
+     },
+     {
+      "type": "null"
+     }
+    ],
+    "default": null,
+    "title": "Compare Bins"
+   }
+  },
+  "required": [
+   "path",
+   "regions"
+  ],
+  "title": "edem_sensorsArguments",
+  "type": "object"
+ },
+ "edem_dynamic_repose": {
+  "properties": {
+   "path": {
+    "title": "Path",
+    "type": "string"
+   },
+   "drum": {
+    "title": "Drum",
+    "type": "string"
+   },
+   "box_m": {
+    "items": {
+     "items": {
+      "type": "number"
+     },
+     "maxItems": 3,
+     "minItems": 3,
+     "type": "array"
+    },
+    "maxItems": 2,
+    "minItems": 2,
+    "title": "Box M",
+    "type": "array"
+   },
+   "start_s": {
+    "title": "Start S",
+    "type": "number"
+   },
+   "end_s": {
+    "title": "End S",
+    "type": "number"
+   },
+   "rpm_range": {
+    "title": "Rpm Range",
+    "type": "number"
+   },
+   "angle_range_deg": {
+    "title": "Angle Range Deg",
+    "type": "number"
+   },
+   "rms_limit_m": {
+    "title": "Rms Limit M",
+    "type": "number"
+   },
+   "min_duration_s": {
+    "title": "Min Duration S",
+    "type": "number"
+   },
+   "horizontal": {
+    "default": "X",
+    "enum": [
+     "X",
+     "Y",
+     "Z"
+    ],
+    "title": "Horizontal",
+    "type": "string"
+   },
+   "vertical": {
+    "default": "Z",
+    "enum": [
+     "X",
+     "Y",
+     "Z"
+    ],
+    "title": "Vertical",
+    "type": "string"
+   },
+   "bins": {
+    "default": 20,
+    "title": "Bins",
+    "type": "integer"
+   },
+   "min_frames": {
+    "default": 4,
+    "title": "Min Frames",
+    "type": "integer"
+   }
+  },
+  "required": [
+   "path",
+   "drum",
+   "box_m",
+   "start_s",
+   "end_s",
+   "rpm_range",
+   "angle_range_deg",
+   "rms_limit_m",
+   "min_duration_s"
+  ],
+  "title": "edem_dynamic_reposeArguments",
+  "type": "object"
+ },
+ "edem_plan_conversion": {
+  "properties": {
+   "path": {
+    "title": "Path",
+    "type": "string"
+   }
+  },
+  "required": [
+   "path"
+  ],
+  "title": "edem_plan_conversionArguments",
+  "type": "object"
+ },
+ "edem_apply_conversion": {
+  "properties": {
+   "plan_id": {
+    "title": "Plan Id",
+    "type": "string"
+   }
+  },
+  "required": [
+   "plan_id"
+  ],
+  "title": "edem_apply_conversionArguments",
+  "type": "object"
+ },
+ "edem_custom_properties": {
+  "properties": {
+   "path": {
+    "title": "Path",
+    "type": "string"
+   },
+   "scope": {
+    "default": "",
+    "enum": [
+     "",
+     "particle",
+     "geometry",
+     "simulation",
+     "surfSurf",
+     "surfGeom"
+    ],
+    "title": "Scope",
+    "type": "string"
+   },
+   "name": {
+    "default": "",
+    "title": "Name",
+    "type": "string"
+   },
+   "frame": {
+    "default": 0,
+    "title": "Frame",
+    "type": "integer"
+   },
+   "object_name": {
+    "default": "",
+    "title": "Object Name",
+    "type": "string"
+   }
+  },
+  "required": [
+   "path"
+  ],
+  "title": "edem_custom_propertiesArguments",
+  "type": "object"
+ },
+ "edem_export_surface": {
+  "properties": {
+   "path": {
+    "title": "Path",
+    "type": "string"
+   },
+   "geometry": {
+    "title": "Geometry",
+    "type": "string"
+   },
+   "frame": {
+    "title": "Frame",
+    "type": "integer"
+   },
+   "unit": {
+    "default": "m",
+    "enum": [
+     "m",
+     "mm"
+    ],
+    "title": "Unit",
+    "type": "string"
+   },
+   "loads": {
+    "default": false,
+    "title": "Loads",
+    "type": "boolean"
+   },
+   "reference_m": {
+    "anyOf": [
+     {
+      "items": {
+       "type": "number"
+      },
+      "maxItems": 3,
+      "minItems": 3,
+      "type": "array"
+     },
+     {
+      "type": "null"
+     }
+    ],
+    "default": null,
+    "title": "Reference M"
+   }
+  },
+  "required": [
+   "path",
+   "geometry",
+   "frame"
+  ],
+  "title": "edem_export_surfaceArguments",
+  "type": "object"
+ },
+ "edem_motion_preview": {
+  "$defs": {
+   "Edit": {
+    "additionalProperties": false,
+    "properties": {
+     "action": {
+      "enum": [
+       "delete",
+       "rename",
+       "copy",
+       "replace"
+      ],
+      "title": "Action",
+      "type": "string"
+     },
+     "geometry_id": {
+      "minimum": 0,
+      "title": "Geometry Id",
+      "type": "integer"
+     },
+     "name": {
+      "maxLength": 200,
+      "minLength": 1,
+      "title": "Name",
+      "type": "string"
+     },
+     "new_name": {
+      "anyOf": [
+       {
+        "pattern": "^[A-Za-z][A-Za-z0-9_]{0,47}$",
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "New Name"
+     },
+     "to_id": {
+      "anyOf": [
+       {
+        "minimum": 0,
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "To Id"
+     }
+    },
+    "required": [
+     "action",
+     "geometry_id",
+     "name"
+    ],
+    "title": "Edit",
+    "type": "object"
+   },
+   "Force": {
+    "additionalProperties": false,
+    "properties": {
+     "equations_N": {
+      "items": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "number"
+        }
+       ]
+      },
+      "maxItems": 3,
+      "minItems": 3,
+      "title": "Equations N",
+      "type": "array"
+     },
+     "initial_m_s": {
+      "items": {
+       "type": "number"
+      },
+      "maxItems": 3,
+      "minItems": 3,
+      "title": "Initial M S",
+      "type": "array"
+     },
+     "axes": {
+      "default": [],
+      "items": {
+       "items": {
+        "type": "number"
+       },
+       "maxItems": 3,
+       "minItems": 3,
+       "type": "array"
+      },
+      "maxItems": 2,
+      "title": "Axes",
+      "type": "array"
+     },
+     "speed_cap_m_s": {
+      "anyOf": [
+       {
+        "exclusiveMinimum": 0,
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Speed Cap M S"
+     },
+     "gravity": {
+      "default": false,
+      "title": "Gravity",
+      "type": "boolean"
+     }
+    },
+    "required": [
+     "equations_N",
+     "initial_m_s"
+    ],
+    "title": "Force",
+    "type": "object"
+   },
+   "Knot": {
+    "additionalProperties": false,
+    "properties": {
+     "time_s": {
+      "minimum": 0,
+      "title": "Time S",
+      "type": "number"
+     },
+     "speed": {
+      "description": "平移 m/s 或旋转 rpm",
+      "title": "Speed",
+      "type": "number"
+     }
+    },
+    "required": [
+     "time_s",
+     "speed"
+    ],
+    "title": "Knot",
+    "type": "object"
+   },
+   "Loop": {
+    "additionalProperties": false,
+    "properties": {
+     "every_s": {
+      "exclusiveMinimum": 0,
+      "title": "Every S",
+      "type": "number"
+     },
+     "until_s": {
+      "exclusiveMinimum": 0,
+      "title": "Until S",
+      "type": "number"
+     }
+    },
+    "required": [
+     "every_s",
+     "until_s"
+    ],
+    "title": "Loop",
+    "type": "object"
+   },
+   "Motion": {
+    "additionalProperties": false,
+    "properties": {
+     "ids": {
+      "items": {
+       "type": "integer"
+      },
+      "maxItems": 500,
+      "minItems": 1,
+      "title": "Ids",
+      "type": "array"
+     },
+     "kind": {
+      "enum": [
+       "Linear Rotation",
+       "Linear Translation",
+       "Sinusoidal Rotation",
+       "Sinusoidal Translation",
+       "Conveyor Translation",
+       "Conveyor Rotation",
+       "Force Translation",
+       "Torque Rotation"
+      ],
+      "title": "Kind",
+      "type": "string"
+     },
+     "name": {
+      "pattern": "^[A-Za-z][A-Za-z0-9_]{0,47}$",
+      "title": "Name",
+      "type": "string"
+     },
+     "start_s": {
+      "minimum": 0,
+      "title": "Start S",
+      "type": "number"
+     },
+     "end_s": {
+      "exclusiveMinimum": 0,
+      "title": "End S",
+      "type": "number"
+     },
+     "start_m": {
+      "anyOf": [
+       {
+        "items": {
+         "type": "number"
+        },
+        "maxItems": 3,
+        "minItems": 3,
+        "type": "array"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Start M"
+     },
+     "end_m": {
+      "anyOf": [
+       {
+        "items": {
+         "type": "number"
+        },
+        "maxItems": 3,
+        "minItems": 3,
+        "type": "array"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "End M"
+     },
+     "speed": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "description": "旋转 rpm，平移 m/s",
+      "title": "Speed"
+     },
+     "acceleration": {
+      "default": 0,
+      "description": "rad/s² 或 m/s²",
+      "title": "Acceleration",
+      "type": "number"
+     },
+     "body": {
+      "default": false,
+      "title": "Body",
+      "type": "boolean"
+     },
+     "coordinate": {
+      "default": "world",
+      "enum": [
+       "world",
+       "local"
+      ],
+      "title": "Coordinate",
+      "type": "string"
+     },
+     "point_m": {
+      "anyOf": [
+       {
+        "items": {
+         "type": "number"
+        },
+        "maxItems": 3,
+        "minItems": 3,
+        "type": "array"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Point M"
+     },
+     "pivot": {
+      "default": "manual",
+      "enum": [
+       "manual",
+       "center",
+       "axis_start"
+      ],
+      "title": "Pivot",
+      "type": "string"
+     },
+     "loop": {
+      "anyOf": [
+       {
+        "$ref": "#/$defs/Loop"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null
+     },
+     "oscillation": {
+      "anyOf": [
+       {
+        "$ref": "#/$defs/Oscillation"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null
+     },
+     "force": {
+      "anyOf": [
+       {
+        "$ref": "#/$defs/Force"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null
+     },
+     "torque": {
+      "anyOf": [
+       {
+        "$ref": "#/$defs/Torque"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null
+     },
+     "stroke": {
+      "anyOf": [
+       {
+        "$ref": "#/$defs/Stroke"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null
+     },
+     "curve": {
+      "default": [],
+      "items": {
+       "$ref": "#/$defs/Knot"
+      },
+      "maxItems": 101,
+      "title": "Curve",
+      "type": "array"
+     }
+    },
+    "required": [
+     "ids",
+     "kind",
+     "name",
+     "start_s",
+     "end_s"
+    ],
+    "title": "Motion",
+    "type": "object"
+   },
+   "Oscillation": {
+    "additionalProperties": false,
+    "properties": {
+     "amplitude": {
+      "description": "平移 m 或旋转 rad",
+      "exclusiveMinimum": 0,
+      "title": "Amplitude",
+      "type": "number"
+     },
+     "frequency_hz": {
+      "exclusiveMinimum": 0,
+      "title": "Frequency Hz",
+      "type": "number"
+     },
+     "phase_deg": {
+      "default": 0,
+      "maximum": 360,
+      "minimum": -360,
+      "title": "Phase Deg",
+      "type": "number"
+     }
+    },
+    "required": [
+     "amplitude",
+     "frequency_hz"
+    ],
+    "title": "Oscillation",
+    "type": "object"
+   },
+   "Parent": {
+    "additionalProperties": false,
+    "properties": {
+     "child": {
+      "minimum": 0,
+      "title": "Child",
+      "type": "integer"
+     },
+     "parent": {
+      "minimum": 0,
+      "title": "Parent",
+      "type": "integer"
+     },
+     "rotation": {
+      "default": true,
+      "title": "Rotation",
+      "type": "boolean"
+     }
+    },
+    "required": [
+     "child",
+     "parent"
+    ],
+    "title": "Parent",
+    "type": "object"
+   },
+   "Stroke": {
+    "additionalProperties": false,
+    "properties": {
+     "travel": {
+      "description": "有符号的目标行程 m 或转角 rad",
+      "title": "Travel",
+      "type": "number"
+     },
+     "max_rate": {
+      "description": "速度绝对上限 m/s 或 rad/s",
+      "exclusiveMinimum": 0,
+      "title": "Max Rate",
+      "type": "number"
+     },
+     "max_acceleration": {
+      "description": "加速度绝对上限 m/s² 或 rad/s²",
+      "exclusiveMinimum": 0,
+      "title": "Max Acceleration",
+      "type": "number"
+     }
+    },
+    "required": [
+     "travel",
+     "max_rate",
+     "max_acceleration"
+    ],
+    "title": "Stroke",
+    "type": "object"
+   },
+   "Torque": {
+    "additionalProperties": false,
+    "properties": {
+     "equations_Nm": {
+      "items": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "number"
+        }
+       ]
+      },
+      "maxItems": 3,
+      "minItems": 3,
+      "title": "Equations Nm",
+      "type": "array"
+     },
+     "initial_rad_s": {
+      "items": {
+       "type": "number"
+      },
+      "maxItems": 3,
+      "minItems": 3,
+      "title": "Initial Rad S",
+      "type": "array"
+     },
+     "constrained": {
+      "default": true,
+      "title": "Constrained",
+      "type": "boolean"
+     },
+     "damping_per_s": {
+      "default": 0,
+      "minimum": 0,
+      "title": "Damping Per S",
+      "type": "number"
+     },
+     "limits_rad": {
+      "anyOf": [
+       {
+        "items": {
+         "type": "number"
+        },
+        "maxItems": 2,
+        "minItems": 2,
+        "type": "array"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Limits Rad"
+     },
+     "speed_cap_rad_s": {
+      "anyOf": [
+       {
+        "exclusiveMinimum": 0,
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Speed Cap Rad S"
+     },
+     "gravity": {
+      "default": false,
+      "title": "Gravity",
+      "type": "boolean"
+     }
+    },
+    "required": [
+     "equations_Nm",
+     "initial_rad_s"
+    ],
+    "title": "Torque",
+    "type": "object"
+   }
+  },
+  "properties": {
+   "path": {
+    "title": "Path",
+    "type": "string"
+   },
+   "moving": {
+    "items": {
+     "type": "integer"
+    },
+    "maxItems": 500,
+    "minItems": 1,
+    "title": "Moving",
+    "type": "array"
+   },
+   "times_s": {
+    "items": {
+     "type": "number"
+    },
+    "title": "Times S",
+    "type": "array"
+   },
+   "reference": {
+    "anyOf": [
+     {
+      "items": {
+       "type": "integer"
+      },
+      "type": "array"
+     },
+     {
+      "type": "null"
+     }
+    ],
+    "default": null,
+    "title": "Reference"
+   },
+   "motions": {
+    "anyOf": [
+     {
+      "items": {
+       "$ref": "#/$defs/Motion"
+      },
+      "type": "array"
+     },
+     {
+      "type": "null"
+     }
+    ],
+    "default": null,
+    "title": "Motions"
+   },
+   "motion_edits": {
+    "anyOf": [
+     {
+      "items": {
+       "$ref": "#/$defs/Edit"
+      },
+      "type": "array"
+     },
+     {
+      "type": "null"
+     }
+    ],
+    "default": null,
+    "title": "Motion Edits"
+   },
+   "parents": {
+    "anyOf": [
+     {
+      "items": {
+       "$ref": "#/$defs/Parent"
+      },
+      "type": "array"
+     },
+     {
+      "type": "null"
+     }
+    ],
+    "default": null,
+    "title": "Parents"
+   },
+   "min_particle_diameter_m": {
+    "anyOf": [
+     {
+      "type": "number"
+     },
+     {
+      "type": "null"
+     }
+    ],
+    "default": null,
+    "title": "Min Particle Diameter M"
+   },
+   "margin_m": {
+    "default": 0.0,
+    "title": "Margin M",
+    "type": "number"
+   },
+   "max_gap_error_m": {
+    "anyOf": [
+     {
+      "type": "number"
+     },
+     {
+      "type": "null"
+     }
+    ],
+    "default": null,
+    "title": "Max Gap Error M"
+   }
+  },
+  "required": [
+   "path",
+   "moving",
+   "times_s"
+  ],
+  "title": "edem_motion_previewArguments",
+  "type": "object"
+ },
+ "edem_controller_trace": {
+  "properties": {
+   "path": {
+    "title": "Path",
+    "type": "string"
+   },
+   "geometry_id": {
+    "title": "Geometry Id",
+    "type": "integer"
+   },
+   "name": {
+    "title": "Name",
+    "type": "string"
+   },
+   "times_s": {
+    "items": {
+     "type": "number"
+    },
+    "title": "Times S",
+    "type": "array"
+   },
+   "feedback": {
+    "anyOf": [
+     {
+      "items": {
+       "items": {
+        "type": "number"
+       },
+       "maxItems": 3,
+       "minItems": 3,
+       "type": "array"
+      },
+      "type": "array"
+     },
+     {
+      "type": "null"
+     }
+    ],
+    "default": null,
+    "title": "Feedback"
+   },
+   "inertia_kg_m2": {
+    "anyOf": [
+     {
+      "type": "number"
+     },
+     {
+      "type": "null"
+     }
+    ],
+    "default": null,
+    "title": "Inertia Kg M2"
+   },
+   "lever_m": {
+    "anyOf": [
+     {
+      "items": {
+       "type": "number"
+      },
+      "maxItems": 3,
+      "minItems": 3,
+      "type": "array"
+     },
+     {
+      "type": "null"
+     }
+    ],
+    "default": null,
+    "title": "Lever M"
+   },
+   "force_damping_per_s": {
+    "anyOf": [
+     {
+      "type": "number"
+     },
+     {
+      "type": "null"
+     }
+    ],
+    "default": null,
+    "title": "Force Damping Per S"
+   },
+   "max_step_s": {
+    "default": 0.001,
+    "title": "Max Step S",
+    "type": "number"
+   },
+   "provenance": {
+    "default": "",
+    "title": "Provenance",
+    "type": "string"
+   }
+  },
+  "required": [
+   "path",
+   "geometry_id",
+   "name",
+   "times_s"
+  ],
+  "title": "edem_controller_traceArguments",
+  "type": "object"
+ },
+ "edem_test_response": {
+  "properties": {
+   "path": {
+    "title": "Path",
+    "type": "string"
+   },
+   "geometries": {
+    "items": {
+     "type": "string"
+    },
+    "title": "Geometries",
+    "type": "array"
+   },
+   "axis": {
+    "items": {
+     "type": "number"
+    },
+    "maxItems": 3,
+    "minItems": 3,
+    "title": "Axis",
+    "type": "array"
+   },
+   "point_m": {
+    "items": {
+     "type": "number"
+    },
+    "maxItems": 3,
+    "minItems": 3,
+    "title": "Point M",
+    "type": "array"
+   },
+   "max_abs_rpm": {
+    "title": "Max Abs Rpm",
+    "type": "number"
+   },
+   "provenance": {
+    "title": "Provenance",
+    "type": "string"
+   },
+   "mode": {
+    "default": "load",
+    "enum": [
+     "load",
+     "penetration",
+     "compression",
+     "annular_shear",
+     "blade_work"
+    ],
+    "title": "Mode",
+    "type": "string"
+   },
+   "start_s": {
+    "default": 0.0,
+    "title": "Start S",
+    "type": "number"
+   },
+   "end_s": {
+    "anyOf": [
+     {
+      "type": "number"
+     },
+     {
+      "type": "null"
+     }
+    ],
+    "default": null,
+    "title": "End S"
+   },
+   "area_m2": {
+    "anyOf": [
+     {
+      "type": "number"
+     },
+     {
+      "type": "null"
+     }
+    ],
+    "default": null,
+    "title": "Area M2"
+   },
+   "height_m": {
+    "anyOf": [
+     {
+      "type": "number"
+     },
+     {
+      "type": "null"
+     }
+    ],
+    "default": null,
+    "title": "Height M"
+   },
+   "annulus_m": {
+    "anyOf": [
+     {
+      "items": {
+       "type": "number"
+      },
+      "type": "array"
+     },
+     {
+      "type": "null"
+     }
+    ],
+    "default": null,
+    "title": "Annulus M"
+   }
+  },
+  "required": [
+   "path",
+   "geometries",
+   "axis",
+   "point_m",
+   "max_abs_rpm",
+   "provenance"
+  ],
+  "title": "edem_test_responseArguments",
+  "type": "object"
+ },
+ "edem_recover_recipe": {
+  "properties": {
+   "plan_id": {
+    "title": "Plan Id",
+    "type": "string"
+   }
+  },
+  "required": [
+   "plan_id"
+  ],
+  "title": "edem_recover_recipeArguments",
+  "type": "object"
+ }
+}

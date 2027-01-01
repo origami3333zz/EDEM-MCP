@@ -1,0 +1,257 @@
+{
+  "provenance": "仅用于副本读写测试，非标定值。入口和轴线为演示参数。",
+  "base": {
+    "materials": [
+      {
+        "name": "Sand",
+        "bulk": true,
+        "density_kg_m3": 1500.0,
+        "poisson": 0.25,
+        "shear_pa": 10000000.0
+      },
+      {
+        "name": "Clay",
+        "bulk": true,
+        "density_kg_m3": 1500.0,
+        "poisson": 0.25,
+        "shear_pa": 10000000.0
+      },
+      {
+        "name": "Steel",
+        "bulk": false,
+        "density_kg_m3": 1500.0,
+        "poisson": 0.25,
+        "shear_pa": 10000000.0
+      }
+    ],
+    "contacts": [
+      {
+        "a": "Sand",
+        "b": "Sand",
+        "restitution": 0.3,
+        "static": 0.4,
+        "rolling": 0.05
+      },
+      {
+        "a": "Sand",
+        "b": "Clay",
+        "restitution": 0.3,
+        "static": 0.4,
+        "rolling": 0.05
+      },
+      {
+        "a": "Sand",
+        "b": "Steel",
+        "restitution": 0.3,
+        "static": 0.4,
+        "rolling": 0.05
+      },
+      {
+        "a": "Clay",
+        "b": "Clay",
+        "restitution": 0.3,
+        "static": 0.4,
+        "rolling": 0.05
+      },
+      {
+        "a": "Clay",
+        "b": "Steel",
+        "restitution": 0.3,
+        "static": 0.4,
+        "rolling": 0.05
+      }
+    ],
+    "assignments": [
+      {
+        "ids": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49
+        ],
+        "material": "Steel"
+      }
+    ]
+  },
+  "particles": [
+    {
+      "name": "Rod",
+      "material": "Sand",
+      "shape": "spherocylinder",
+      "radius_m": 0.002,
+      "length_m": 0.012
+    },
+    {
+      "name": "Block",
+      "material": "Clay",
+      "shape": "cuboid",
+      "size_m": [
+        0.003,
+        0.004,
+        0.005
+      ]
+    },
+    {
+      "name": "Tet",
+      "material": "Clay",
+      "shape": "custom",
+      "vertices_m": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.01,
+          0,
+          0
+        ],
+        [
+          0,
+          0.01,
+          0
+        ],
+        [
+          0,
+          0,
+          0.01
+        ]
+      ],
+      "triangles": [
+        [
+          0,
+          2,
+          1
+        ],
+        [
+          0,
+          1,
+          3
+        ],
+        [
+          1,
+          2,
+          3
+        ],
+        [
+          2,
+          0,
+          3
+        ]
+      ]
+    }
+  ],
+  "boxes": [
+    {
+      "name": "Fill",
+      "center_m": [
+        0,
+        0.2,
+        1.85
+      ],
+      "size_m": [
+        0.1,
+        0.12,
+        0.15
+      ],
+      "kind": "Virtual"
+    }
+  ],
+  "packing": [
+    {
+      "geometry": "Fill",
+      "start_s": 0,
+      "solid_fraction": 0.4,
+      "material_pct": {
+        "Sand": 100
+      },
+      "iterations": 200
+    }
+  ],
+  "periodic": {
+    "x": true
+  },
+  "instances": [
+    {
+      "particle": "Rod",
+      "positions": [
+        [
+          0.1,
+          0.2,
+          1.66
+        ]
+      ],
+      "velocities": [
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "ang_velocities": [
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "orientations": [
+        [
+          1,
+          0,
+          0,
+          0
+        ]
+      ],
+      "scales": [
+        1.0
+      ]
+    }
+  ]
+}

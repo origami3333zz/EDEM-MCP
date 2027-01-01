@@ -1,0 +1,316 @@
+{
+  "provenance": "仅用于副本读写测试，非标定值。入口和轴线为演示参数。",
+  "base": {
+    "materials": [
+      {
+        "name": "Sand",
+        "bulk": true,
+        "density_kg_m3": 1500.0,
+        "poisson": 0.25,
+        "shear_pa": 10000000.0
+      },
+      {
+        "name": "Clay",
+        "bulk": true,
+        "density_kg_m3": 1500.0,
+        "poisson": 0.25,
+        "shear_pa": 10000000.0
+      },
+      {
+        "name": "Steel",
+        "bulk": false,
+        "density_kg_m3": 1500.0,
+        "poisson": 0.25,
+        "shear_pa": 10000000.0
+      }
+    ],
+    "contacts": [
+      {
+        "a": "Sand",
+        "b": "Sand",
+        "restitution": 0.3,
+        "static": 0.4,
+        "rolling": 0.05
+      },
+      {
+        "a": "Sand",
+        "b": "Clay",
+        "restitution": 0.3,
+        "static": 0.4,
+        "rolling": 0.05
+      },
+      {
+        "a": "Sand",
+        "b": "Steel",
+        "restitution": 0.3,
+        "static": 0.4,
+        "rolling": 0.05
+      },
+      {
+        "a": "Clay",
+        "b": "Clay",
+        "restitution": 0.3,
+        "static": 0.4,
+        "rolling": 0.05
+      },
+      {
+        "a": "Clay",
+        "b": "Steel",
+        "restitution": 0.3,
+        "static": 0.4,
+        "rolling": 0.05
+      }
+    ],
+    "assignments": [
+      {
+        "ids": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49
+        ],
+        "material": "Steel"
+      }
+    ]
+  },
+  "particles": [
+    {
+      "name": "Pair",
+      "material": "Sand",
+      "shape": "multisphere",
+      "spheres": [
+        {
+          "radius_m": 0.001,
+          "center_m": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "radius_m": 0.001,
+          "center_m": [
+            0.001,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Ball",
+      "material": "Clay",
+      "shape": "multisphere",
+      "spheres": [
+        {
+          "radius_m": 0.002,
+          "center_m": [
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    }
+  ],
+  "distributions": [
+    {
+      "particle": "Pair",
+      "basis": "radius",
+      "scales": [
+        0.8,
+        1.0,
+        1.1
+      ],
+      "mass_pct": [
+        20.0,
+        60.0,
+        20.0
+      ]
+    },
+    {
+      "particle": "Ball",
+      "basis": "radius",
+      "scales": [
+        0.8,
+        1.0,
+        1.1
+      ],
+      "mass_pct": [
+        20.0,
+        60.0,
+        20.0
+      ]
+    }
+  ],
+  "inlets": [
+    {
+      "name": "Inlet",
+      "center_m": [
+        0,
+        0.2,
+        1.85
+      ],
+      "half_u_m": [
+        0.05,
+        0,
+        0
+      ],
+      "half_v_m": [
+        0,
+        0.05,
+        0
+      ]
+    }
+  ],
+  "factories": [
+    {
+      "name": "SandFeed",
+      "geometry": "Inlet",
+      "material": "Sand",
+      "basis": "mass",
+      "total": 0.7,
+      "rate_per_s": 0.175,
+      "start_s": 0.1,
+      "velocity_m_s": [
+        0,
+        0,
+        -0.1
+      ]
+    },
+    {
+      "name": "ClayFeed",
+      "geometry": "Inlet",
+      "material": "Clay",
+      "basis": "mass",
+      "total": 0.3,
+      "rate_per_s": 0.075,
+      "start_s": 0.1,
+      "velocity_m_s": [
+        0,
+        0,
+        -0.1
+      ]
+    }
+  ],
+  "motions": [
+    {
+      "kind": "Linear Rotation",
+      "name": "Spin",
+      "ids": [
+        46
+      ],
+      "start_s": 4.2,
+      "end_s": 8.0,
+      "start_m": [
+        0,
+        0.2,
+        1.66
+      ],
+      "end_m": [
+        1,
+        0.2,
+        1.66
+      ],
+      "speed": 60.0
+    },
+    {
+      "kind": "Linear Translation",
+      "name": "Slide",
+      "ids": [
+        46
+      ],
+      "start_s": 4.2,
+      "end_s": 6.0,
+      "start_m": [
+        0,
+        0,
+        0
+      ],
+      "end_m": [
+        1,
+        0,
+        0
+      ],
+      "speed": 0.001
+    }
+  ],
+  "chains": {
+    "SurfaceSurface": [
+      {
+        "name": "Hertz-Mindlin with JKR V2",
+        "pairs": {
+          "Sand~Sand": [
+            0.1
+          ],
+          "Sand~Clay": [
+            0.1
+          ],
+          "Clay~Clay": [
+            0.1
+          ]
+        }
+      },
+      {
+        "name": "Standard Rolling Friction"
+      }
+    ],
+    "SurfaceGeometry": [
+      {
+        "name": "Hertz-Mindlin (no slip)"
+      },
+      {
+        "name": "Standard Rolling Friction"
+      },
+      {
+        "name": "Relative Wear"
+      }
+    ]
+  }
+}

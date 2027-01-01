@@ -1,0 +1,16 @@
+# Example only. Replace command with the installation path.
+[mcp_servers.edem-local]
+command = 'D:\Tools\edem-mcp\.venv\Scripts\python.exe'
+args = ['-I', '-m', 'edem_mcp']
+startup_timeout_sec = 30
+tool_timeout_sec = 1900
+# Optional trusted settings, passed at startup only
+# [mcp_servers.edem-local.env]
+# EDEM_HOME = 'D:\EDEM2024'
+# EDEM_WORK = 'D:\EDEM_MCP_Work'
+# EDEM_PROJECT_ROOTS = 'D:\MyCases;E:\Lab\Templates'
+
+
+
+# EDEM_LAB_ROOT = 'D:\EDEM_Lab'
+# EDEM_LAB_GEOMETRY = 'D:\EDEM_Lab\Seed\Geometry_data\0.h5'

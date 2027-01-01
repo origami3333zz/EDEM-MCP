@@ -1,0 +1,81 @@
+{
+  "provenance": "独立副本读写测试，适用官方 RST_XS 转换后 ID 65，非实测参数",
+  "motions": [
+    {
+      "ids": [
+        65
+      ],
+      "start_s": 0,
+      "end_s": 1,
+      "loop": {
+        "every_s": 2,
+        "until_s": 5
+      },
+      "kind": "Force Translation",
+      "name": "Lift",
+      "force": {
+        "equations_N": [
+          "0",
+          "0",
+          "1+0.5*sin(6*t)"
+        ],
+        "initial_m_s": [
+          0,
+          0,
+          0.01
+        ],
+        "axes": [
+          [
+            0,
+            0,
+            1
+          ]
+        ],
+        "speed_cap_m_s": 0.15,
+        "gravity": true
+      }
+    },
+    {
+      "ids": [
+        65
+      ],
+      "start_s": 0,
+      "end_s": 1,
+      "loop": {
+        "every_s": 2,
+        "until_s": 5
+      },
+      "start_m": [
+        0,
+        0,
+        0
+      ],
+      "end_m": [
+        0,
+        0,
+        1
+      ],
+      "kind": "Torque Rotation",
+      "name": "Motor",
+      "torque": {
+        "equations_Nm": [
+          "0",
+          "0",
+          "0.03*cos(2*t)"
+        ],
+        "initial_rad_s": [
+          0,
+          0,
+          1.2
+        ],
+        "damping_per_s": 0.25,
+        "limits_rad": [
+          -0.8,
+          0.9
+        ],
+        "speed_cap_rad_s": 3.2,
+        "gravity": true
+      }
+    }
+  ]
+}

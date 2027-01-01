@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools==84.2.1"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "edem-local"
+version = "2.5.0"
+requires-python = ">=3.12,<3.13"
+dependencies = ["mcp==1.30.0", "pywin32==312", "comtypes==1.5.0", "numpy==2.5.5", "matplotlib==3.11.2", "gmsh==5.0.0"]
+[tool.setuptools]
+packages = ["edem_mcp"]
+
+
+
+[tool.setuptools.package-data]
+edem_mcp = ["Gap.cs", "coupling/*.c", "coupling/*.cpp", "coupling/*.h"]
+
+[tool.pytest.ini_options]
+markers = ["edem_install: requires the EDEM 2024.0 help files or signed bundled Python interpreter"]

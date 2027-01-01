@@ -1,0 +1,65 @@
+{
+  "provenance": "静止启停、反向旋转与重复行程读写示例，非实测",
+  "motions": [
+    {
+      "ids": [
+        46,
+        47
+      ],
+      "name": "Index",
+      "kind": "Linear Rotation",
+      "start_s": 0.2,
+      "end_s": 2.2,
+      "start_m": [
+        0,
+        0.35800366,
+        1.66
+      ],
+      "end_m": [
+        1,
+        0.35800366,
+        1.66
+      ],
+      "stroke": {
+        "travel": -6.283185307179586,
+        "max_rate": 4.0,
+        "max_acceleration": 12.0
+      },
+      "loop": {
+        "every_s": 3.0,
+        "until_s": 5.2
+      },
+      "pivot": "axis_start"
+    },
+    {
+      "ids": [
+        22,
+        23
+      ],
+      "name": "Advance",
+      "kind": "Linear Translation",
+      "start_s": 0.2,
+      "end_s": 2.2,
+      "start_m": [
+        0,
+        0.35800366,
+        1.66
+      ],
+      "end_m": [
+        1,
+        0.35800366,
+        1.66
+      ],
+      "stroke": {
+        "travel": 0.02,
+        "max_rate": 0.025,
+        "max_acceleration": 0.1
+      },
+      "loop": {
+        "every_s": 3.0,
+        "until_s": 5.2
+      },
+      "pivot": "manual"
+    }
+  ]
+}
